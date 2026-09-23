@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track Record — reliability weights</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #ffffff; --ink: #1d2433; --muted: #5b6475; --rule: #e3e6ec; --wash: #f4f6f9; --focus: #3b5bdb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #1b2029; --ink: #e8ebf1; --muted: #a0a8b8; --rule: #2e3542; --wash: #232a35; --focus: #8ca2ff; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 24px 40px; background: var(--paper); color: var(--ink);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    max-width: 560px;
+  }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.intro { color: var(--muted); margin: 0 0 24px; }
+  .axis { padding: 14px 0; border-top: 1px solid var(--rule); }
+  .axis:first-of-type { border-top: none; }
+  .axis-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .axis-head label { font-weight: 600; }
+  .axis-head .pct { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .axis p { margin: 4px 0 8px; color: var(--muted); font-size: 12.5px; }
+  input[type="range"] { width: 100%; accent-color: var(--focus); }
+  .actions { margin-top: 20px; display: flex; gap: 10px; align-items: center; }
+  button {
+    font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--rule);
+    background: var(--wash); color: var(--ink); cursor: pointer;
+  }
+  button:hover { background: var(--rule); }
+  .saved { color: var(--muted); font-size: 12.5px; opacity: 0; transition: opacity 200ms; }
+  .saved.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <h1>Reliability weights</h1>
+  <p class="intro">
+    Each person's reliability score blends five axes. Drag to change how much each one counts —
+    changes apply immediately, everywhere the extension is active. Weights are relative to each
+    other, so they don't need to add up to 100.
+  </p>
+
+  <div id="axes"></div>
+
+  <div class="actions">
+    <button id="reset">Reset to equal weights</button>
+    <span class="saved" id="saved">Saved</span>
+  </div>
+
+  <script src="src/axes.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

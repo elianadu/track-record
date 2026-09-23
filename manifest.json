@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Track Record (prototype)",
+  "version": "0.1.0",
+  "description": "Shows hand-scored forecasting track records next to people's names as you read.",
+  "permissions": ["storage"],
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/styles.js", "src/axes.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["data/scored.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
