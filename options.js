@@ -35,6 +35,41 @@ $("resetFocus").addEventListener("click", () => {
   });
 });
 
+// ---------- the reader's own reads ----------
+
+chrome.storage.local.get({ rtAskFirst: true }, ({ rtAskFirst }) => {
+  $("askFirst").checked = rtAskFirst;
+});
+$("askFirst").addEventListener("change", () => {
+  chrome.storage.local.set({ rtAskFirst: $("askFirst").checked }, () => flash("readsStatus", "Saved."));
+});
+
+function renderReads() {
+  chrome.storage.local.get({ rtReads: {} }, ({ rtReads }) => {
+    const reads = Object.values(rtReads);
+    const given = reads.filter((r) => r.choice !== "skip");
+    const agreed = given.filter((r) => r.choice === r.tool).length;
+    $("readsInfo").textContent = given.length
+      ? `You've given ${given.length} read${given.length === 1 ? "" : "s"} and matched Track Record's rating on ${agreed}.`
+      : "You haven't given any reads yet.";
+  });
+}
+renderReads();
+chrome.storage.onChanged.addListener((changes) => changes.rtReads && renderReads());
+
+$("copyReads").addEventListener("click", () => {
+  chrome.storage.local.get({ rtReads: {} }, async ({ rtReads }) => {
+    const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = Object.values(rtReads).map((r) => [r.name, r.choice, r.tool, r.at].map(cell).join(","));
+    await navigator.clipboard.writeText(["name,your_read,track_record,at", ...rows].join("\n"));
+    flash("readsStatus", "Copied.");
+  });
+});
+
+$("clearReads").addEventListener("click", () => {
+  chrome.storage.local.set({ rtReads: {} }, () => flash("readsStatus", "Cleared."));
+});
+
 // ---------- API key ----------
 
 chrome.storage.local.get({ rtApiKey: "" }, ({ rtApiKey }) => {
@@ -73,11 +108,45 @@ function flash(id, text) {
   flash[id] = setTimeout(() => ($(id).textContent = ""), 1500);
 }
 
+// ---------- conversations ----------
+
+function getChats(cb) {
+  chrome.storage.local.get(null, (all) => {
+    cb(Object.entries(all).filter(([k]) => k.startsWith("chat:")));
+  });
+}
+
+function renderChats() {
+  getChats((chats) => {
+    $("chatsInfo").textContent = chats.length
+      ? `Saved: ${chats.map(([, c]) => `${c.name} (${Math.floor(c.messages.length / 2)})`).join(", ")}.`
+      : "No saved conversations.";
+  });
+}
+renderChats();
+chrome.storage.onChanged.addListener((changes) => Object.keys(changes).some((k) => k.startsWith("chat:")) && renderChats());
+
+$("copyChats").addEventListener("click", () => {
+  getChats(async (chats) => {
+    const text = chats.map(([, c]) =>
+      [`# ${c.name}`, ...c.messages.map((m) => `${m.role === "user" ? "You" : "Claude"}: ${m.text}`)].join("\n\n"),
+    );
+    await navigator.clipboard.writeText(text.join("\n\n---\n\n"));
+    flash("chatsStatus", "Copied.");
+  });
+});
+
+$("clearChats").addEventListener("click", () => {
+  getChats((chats) => {
+    chrome.storage.local.remove(chats.map(([k]) => k), () => flash("chatsStatus", "Cleared."));
+  });
+});
+
 // ---------- error reports ----------
 
 function reportLine(r) {
   const when = new Date(r.at).toLocaleString();
-  return `${r.name} (${r.source || "unknown source"}${r.rating ? `, rated ${r.rating}` : ""}) — ${when}\nOn: ${r.page}\n${r.text}`;
+  return `${r.name} (${r.source || "unknown source"}${r.rating ? `, rated ${r.rating}` : ""}) — ${when}\nOn: ${r.page}\n${r.kind ? `${r.kind}: ` : ""}${r.text}`;
 }
 
 function renderReports() {
@@ -98,7 +167,7 @@ function renderReports() {
       meta.textContent = `${r.name} · ${new Date(r.at).toLocaleString()} · ${r.page}`;
       const text = document.createElement("div");
       text.className = "text";
-      text.textContent = r.text;
+      text.textContent = (r.kind ? `${r.kind}: ` : "") + r.text;
       li.append(meta, text);
       list.append(li);
     }

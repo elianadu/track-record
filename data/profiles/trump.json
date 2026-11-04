@@ -13,7 +13,7 @@
     "summary": "Real-estate developer and former host of The Apprentice who entered politics in 2015, won the presidency in 2016, lost in 2020, and won again in 2024. He defines himself through \"America First\": tariffs as a central economic tool, hard-line immigration enforcement, deregulation (including of AI), and skepticism of alliances and foreign aid. He speaks in superlatives and off-the-cuff riffs, and attacks opponents and the press directly. Fact-checkers rate most of his checked statements as false or mostly false, especially about elections and the economy, though some of his specific claims check out.",
     "rating": "highly-unreliable",
     "ratingReason": "PolitiFact rates about 78% of his checked statements Mostly False or worse, including 230 Pants on Fire, with repeated false claims about elections.",
-    "updatedAt": "2026-10-07",
+    "updatedAt": "2026-11-04",
     "note": "PolitiFact has rated 1,178 of his statements: 36 True, 87 Mostly True, 135 Half True, 225 Mostly False, 465 False, 230 Pants on Fire. Fact-checkers choose which statements to check, so this isn't a random sample.",
     "noteSource": "https://www.politifact.com/personalities/donald-trump/",
     "quotes": [
@@ -118,7 +118,8 @@
         "source": "https://politifact.com/factchecks/2026/aug/10/donald-trump/inflation-consumer-prices-groceries-gasoline-iran-war/",
         "checkSource": "https://politifact.com/factchecks/2026/aug/10/donald-trump/inflation-consumer-prices-groceries-gasoline-iran-war/"
       }
-    ]
+    ],
+    "ratingBasis": "PolitiFact's tally of 1,178 checked statements"
   },
   "ai": null
 }

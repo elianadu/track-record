@@ -10,9 +10,9 @@
   "mine": {
     "identity": "Forecaster; co-author of AI 2027",
     "summary": "Forecaster and researcher at the AI Futures Project, where he co-wrote AI 2027, a detailed scenario of AI automating AI research, and builds its timelines and takeoff models. Before that he was among the top-ranked generalist forecasters: #1 all-time on the INFER (CSET-Foretell) leaderboard and a leading member of the Samotsvety team. He takes short AI timelines seriously while stressing wide uncertainty, revises his forecasts in public, and engages with critics' models rather than dismissing them.",
-    "rating": "somewhat-reliable",
-    "ratingReason": "A top-ranked generalist forecaster; his checked AI-progress predictions are decent but mixed: 11 held up, 5 partly, 6 missed.",
-    "updatedAt": "2026-10-07",
+    "rating": "highly-reliable",
+    "ratingReason": "Sustained top rank on independently scored forecasting leaderboards, and he grades his own misses in public; his checked AI-progress predictions are more mixed (11 held up, 5 partly, 6 missed).",
+    "updatedAt": "2026-11-04",
     "note": "Ranked #1 all-time on the INFER/CSET-Foretell forecaster leaderboard (as of Feb 2024) and #1 in Samotsvety's team rankings for two seasons — a strong general forecasting reputation. The hand-checked claims below only cover his AI-progress predictions, not that broader record.",
     "noteSource": "https://samotsvety.org/track-record/",
     "quotes": [
@@ -345,7 +345,8 @@
         "note": "The \"MechaHitler\" incident occurred, but it's ambiguous whether it counts as user-prompted (excluded by the prediction) or a spontaneous deployment failure; the grading post treats this as ambiguous. Scored as half.",
         "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
       }
-    ]
+    ],
+    "ratingBasis": "Independently scored forecasting leaderboards"
   },
   "ai": null
 }

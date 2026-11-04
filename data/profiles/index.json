@@ -47,7 +47,7 @@
       "identity": "U.S. Senator from Vermont; democratic socialist",
       "rating": "somewhat-reliable",
       "evaluated": true,
-      "updated": "2026-10-07"
+      "updated": "2026-11-04"
     },
     {
       "id": "trump",
@@ -60,7 +60,7 @@
       "identity": "45th and 47th President of the United States",
       "rating": "highly-unreliable",
       "evaluated": true,
-      "updated": "2026-10-07"
+      "updated": "2026-11-04"
     },
     {
       "id": "lifland",
@@ -70,9 +70,9 @@
         "Lifland"
       ],
       "identity": "Forecaster; co-author of AI 2027",
-      "rating": "somewhat-reliable",
+      "rating": "highly-reliable",
       "evaluated": true,
-      "updated": "2026-10-07"
+      "updated": "2026-11-04"
     },
     {
       "id": "feifeili",
@@ -109,7 +109,7 @@
       "identity": "Top forecaster; writes The Power Law",
       "rating": "highly-reliable",
       "evaluated": true,
-      "updated": "2026-10-07"
+      "updated": "2026-11-04"
     },
     {
       "id": "pinker",

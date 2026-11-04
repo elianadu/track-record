@@ -43,7 +43,8 @@ fetch(chrome.runtime.getURL("data/profiles/index.json"))
   .then((r) => r.json())
   .then(({ people }) => {
     const body = document.getElementById("people");
-    for (const p of people) body.append(personRow(p.name, p.identity, p.rating, p.evaluated, p.updated));
+    // Someone with no evidence yet isn't "evaluated", so they aren't listed.
+    for (const p of people.filter((x) => x.evaluated)) body.append(personRow(p.name, p.identity, p.rating, p.evaluated, p.updated));
   });
 
 document.getElementById("filter").addEventListener("input", (e) => {

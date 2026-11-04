@@ -59,7 +59,7 @@
     <li><strong>Who they are.</strong> A few sentences covering what they do, what they're known for, and how they argue, across all their topics, not just the one you happen to be reading about.</li>
     <li><strong>In their words.</strong> Quotes that make sense on their own and represent views they actually hold. Each one links to its source, opened at the quoted words where the browser supports it.</li>
     <li><strong>Claims checked.</strong> Specific claims or predictions they've made that can be checked against what happened. Each shows the outcome and links to both the claim and the evidence.</li>
-    <li><strong>A rating.</strong> One of five labels, at the bottom of the card, with a sentence explaining it.</li>
+    <li><strong>A rating.</strong> One of five labels, at the bottom of the card, with a sentence explaining it and how strong the evidence is. The card asks for your own read first.</li>
   </ul>
 
   <h2>Where the content comes from</h2>
@@ -84,6 +84,7 @@
   <ul>
     <li>A quote is <strong>dropped</strong> if its link isn't a page Claude actually opened or saw in search results.</li>
     <li>A quote is marked <em>not matched word-for-word</em> if the page is real but the exact words couldn't be found in it.</li>
+    <li>A quote from an X post is checked against the post itself, using X's public embed service. It's labelled <em>confirmed on X</em> if the words match and the account appears to be this person's. It's dropped if the words don't match, and labelled <em>not confirmed</em> if the account can't be tied to the person or a post Claude saw can no longer be read.</li>
     <li>A tendency is dropped if none of the quotes backing it survive, and a checked claim is dropped unless both its source and its evidence are pages Claude actually saw.</li>
   </ul>
   <p>
@@ -105,17 +106,54 @@
   </ul>
   <p>Claims that held up are included alongside ones that didn't, roughly in proportion to the person's wider record.</p>
 
-  <h2>What the ratings mean</h2>
+  <h2>How a rating is decided</h2>
+  <p>
+    Not all evidence counts equally. From strongest to weakest:
+  </p>
+  <ul>
+    <li><strong>Independently scored records.</strong> Forecasting contests and leaderboards score many forecasts on questions the person didn't choose, so they're the hardest to cherry-pick.</li>
+    <li><strong>Independent tallies.</strong> A fact-checker's record covers many statements, but the fact-checker chooses which ones to check.</li>
+    <li><strong>Selected claims.</strong> The claims on a card are chosen by an editor or by Claude. They show specifics, but they can't outweigh a scored record unless they show a clear pattern of misses the person hasn't acknowledged.</li>
+  </ul>
+  <p>
+    A count of claims that held up isn't a score on its own, because bold predictions miss more often than safe ones.
+    So having more claims checked doesn't by itself raise or lower a rating.
+  </p>
   <ul class="ratings">
-    <li><span class="rtag r1">Highly reliable</span><span>A strong, checkable record: top forecasting results, claims that repeatedly held up, open self-correction.</span></li>
-    <li><span class="rtag r2">Somewhat reliable</span><span>Mostly sound and careful, with some misses or a limited checkable record.</span></li>
-    <li><span class="rtag r3">Uncertain</span><span>A mixed record, or too little checkable evidence to say. Used whenever evidence is thin, rather than guessing either way.</span></li>
-    <li><span class="rtag r4">Somewhat unreliable</span><span>A pattern of confident claims that didn't hold up, or frequent overstatement.</span></li>
-    <li><span class="rtag r5">Highly unreliable</span><span>Repeated, well-documented false or inflammatory claims, or refusing to correct clear errors.</span></li>
+    <li><span class="rtag r1">Highly reliable</span><span>Sustained top results over several years in an independently scored record of many forecasts (one win isn't enough), or a large independent fact-check record that is almost entirely True or Mostly True.</span></li>
+    <li><span class="rtag r2">Somewhat reliable</span><span>Mostly sound on the available evidence, without a record that strong.</span></li>
+    <li><span class="rtag r3">Uncertain</span><span>Fewer than three resolved claims and no independently kept record, or a genuinely mixed record. Used whenever evidence is thin, rather than guessing either way.</span></li>
+    <li><span class="rtag r4">Somewhat unreliable</span><span>A repeated pattern of confident claims that didn't hold up, with more misses than hits across at least three resolved claims.</span></li>
+    <li><span class="rtag r5">Highly unreliable</span><span>Most of a large independent record rated Mostly False or worse, or refusing to correct clear errors.</span></li>
   </ul>
   <p>
     The rating judges how far to trust someone's factual claims and predictions, mostly in the areas they're cited for.
     It isn't a judgement of their values, their politics, or whether their arguments are good.
+  </p>
+
+  <h2>How strong the evidence is</h2>
+  <p>
+    Every rating also shows how much it stands on, because the same label can rest on very different amounts of evidence.
+  </p>
+  <ul>
+    <li><strong>Strong:</strong> an independently kept record, such as a contest history or a fact-checker's tally.</li>
+    <li><strong>Moderate:</strong> three or more resolved claims, but no independent record.</li>
+    <li><strong>Thin:</strong> fewer than three resolved claims and no independent record.</li>
+  </ul>
+
+  <h2>Your read first</h2>
+  <p>
+    Cards ask what you make of the evidence before showing the rating, so you can form your own view and notice where
+    you disagree. Track Record can be wrong, and your read may be the better one. You can skip the question, or turn it
+    off on the options page. Your reads stay in your browser.
+  </p>
+
+  <h2>Asking questions</h2>
+  <p>
+    With your own API key, you can question a card in the card itself once you've given your read or skipped it. Claude
+    gets the card and may search the web, and it's asked to help you weigh the evidence and to say when the card looks
+    wrong. Its answers aren't reviewed or checked the way quotes are. Conversations are saved in your browser, not in
+    your Claude account.
   </p>
 
   <h2>Fairness rules</h2>
@@ -133,15 +171,15 @@
     <li><strong>Different kinds of people are hard to compare.</strong> A forecaster who publishes hundreds of probabilities and a politician whose speeches are fact-checked are measured on different evidence. The same label can rest on very different amounts of it.</li>
     <li><strong>Selection is a judgement call.</strong> Which quotes and claims to include is chosen by a person (or by Claude), and a different editor might pick differently.</li>
     <li><strong>Records go stale.</strong> Collected profiles show their date; people change, and open claims resolve.</li>
-    <li><strong>Some sources are out of reach.</strong> Posts on X/Twitter usually can't be fetched, so they appear only when quoted somewhere that can be.</li>
+    <li><strong>X is only partly reachable.</strong> Claude can't browse X or read someone's feed, so it only finds posts that are linked or quoted elsewhere, which tilts toward widely shared posts. A post's tone also says little about whether its claims are accurate.</li>
     <li><strong>AI makes mistakes.</strong> Generated profiles can misread sources or miss context, even when every quote is real.</li>
   </ul>
 
   <h2>Reporting an error</h2>
   <p class="callout">
     Every card has a <strong>Report an error</strong> button. Tell us how the assessment falls short: a quote out of context,
-    a claim that actually held up, an outdated summary, or a rating that doesn't fit the evidence. Reports are saved in your
-    browser, and you can review them on the extension's options page.
+    a claim that actually held up, an outdated summary, or a rating that doesn't fit the evidence. Reports stay in your
+    browser for now, so nobody else sees them yet. You can review or copy them on the extension's options page.
   </p>
 </body>
 </html>

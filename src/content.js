@@ -22,6 +22,15 @@
   const MAX_NAME_CHARS = 60;
   const MAX_NAME_WORDS = 5;
   const CLAIMS_SHOWN = 4; // more than this fold behind "Show N more"
+  const MIN_RESOLVED = 3; // fewer resolved claims than this, with no scored record, is thin evidence
+  // What each label requires; the full rule is on the methodology page.
+  const RATING_MEANS = {
+    1: "Means: sustained top results in an independently scored record.",
+    2: "Means: mostly sound on the available evidence, without a sustained top scored record.",
+    3: "Means: too little checkable evidence to say, or a genuinely mixed record.",
+    4: "Means: a repeated pattern of confident claims that didn't hold up.",
+    5: "Means: most of a large, independently kept record is false, or clear errors go uncorrected.",
+  };
 
   // ---------- selection → button ----------
 
@@ -101,6 +110,10 @@
   let cardRoot = null;
   let port = null;
   let current = null; // { name, rect, context }
+  const LOOKUP_TIMEOUT_MS = 5000; // the collection ships with the extension, so a lookup is near-instant
+  let lookupTimer = null;
+  let etaTimer = null;
+  let chatPort = null;
 
   function ensureCard() {
     if (cardHost) return;
@@ -130,35 +143,145 @@
   // depth: "quick" (one sentence and a few quotes, ~20 seconds) or "deep"
   // (full profile with checked claims, 1-2 minutes).
   function generate(depth) {
-    const what = depth === "quick" ? "Getting a quick take…" : "Searching their public writing (1–2 minutes)…";
-    render(shell(esc(current.name), "", loadingHtml(what)));
+    const what = depth === "quick" ? "Getting a quick take…" : "Searching their public writing…";
+    render(shell(esc(current.name), "", generatingHtml(what)));
+    current.eta = { depth, startedAt: Date.now(), writingAt: 0, chars: 0, searches: 0, fetches: 0, history: [], shown: undefined };
+    try {
+      chrome.storage.local.get({ rtTimings: {} }, ({ rtTimings }) => {
+        if (current?.eta) current.eta.history = rtTimings[depth] || [];
+        drawEta();
+      });
+    } catch {
+      // The extension was reloaded; send() below reports it.
+    }
+    etaTimer = setInterval(drawEta, 1000);
+    drawEta();
     send("generate", depth);
   }
 
+  function drawEta() {
+    const eta = current?.eta;
+    const left = cardRoot?.querySelector(".eta-left");
+    if (!eta || !left) return;
+    const now = Date.now();
+    const e = RT_ETA.estimate(
+      {
+        depth: eta.depth,
+        elapsedMs: now - eta.startedAt,
+        writingMs: eta.writingAt ? now - eta.writingAt : 0,
+        chars: eta.chars,
+        searches: eta.searches,
+        fetches: eta.fetches,
+      },
+      eta.history,
+    );
+    if (eta.shown != null && e.seconds != null) eta.shown = Math.max(eta.shown - 1, 0);
+    eta.shown = RT_ETA.smooth(eta.shown ?? null, e.seconds);
+    left.textContent = RT_ETA.format(eta.shown);
+
+    const elapsed = Math.floor((now - eta.startedAt) / 1000);
+    const clock = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")} so far`;
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    const did = eta.writingAt
+      ? "writing the profile"
+      : eta.searches || eta.fetches
+        ? `${eta.searches} ${eta.searches === 1 ? "search" : "searches"}, ${plural(eta.fetches, "page")} read`
+        : "starting research";
+    const basis = e.calibrated ? `based on your last ${e.runs} runs` : "rough until you've run a few";
+    cardRoot.querySelector(".eta-detail").textContent = `${clock} · ${did} · ${basis}`;
+  }
+
+  function stopTimers() {
+    clearTimeout(lookupTimer);
+    clearInterval(etaTimer);
+    lookupTimer = etaTimer = null;
+  }
+
   function send(action, depth) {
+    clearTimeout(lookupTimer);
     port?.disconnect();
-    port = chrome.runtime.connect({ name: "rt-lookup" });
-    const thisPort = port;
     const sel = current;
-    port.onMessage.addListener((msg) => {
-      if (thisPort !== port || current !== sel) return; // a newer lookup took over
-      if (msg.type === "progress") {
-        const p = cardRoot.querySelector(".status p");
-        if (p) p.textContent = msg.stage;
-      } else if (msg.type === "done") {
-        current.result = msg.result;
-        chrome.storage.local.get({ rtLenses: null }, ({ rtLenses }) => renderResult(msg.result, rtLenses));
-      } else if (msg.type === "error") {
-        renderError(msg.message, msg.code);
+    try {
+      // This throws once the extension has been reloaded or updated: this page
+      // still runs the old copy, which can't reach the new one.
+      port = chrome.runtime.connect({ name: "rt-lookup" });
+      const thisPort = port;
+      let settled = false;
+      const isCurrent = () => thisPort === port && current === sel;
+      port.onMessage.addListener((msg) => {
+        if (!isCurrent()) return; // a newer lookup took over
+        if (msg.type === "progress") {
+          const p = cardRoot.querySelector(".status p");
+          if (p) p.textContent = msg.stage;
+        } else if (msg.type === "activity") {
+          const eta = current.eta;
+          if (!eta) return;
+          if (msg.kind === "writing") {
+            eta.writingAt ||= Date.now();
+            eta.chars = msg.chars;
+          } else {
+            eta.writingAt = 0;
+            eta.chars = 0;
+            if (msg.kind === "search") eta.searches++;
+            if (msg.kind === "fetch") eta.fetches++;
+          }
+          drawEta();
+        } else if (msg.type === "done") {
+          settled = true;
+          stopTimers();
+          current.result = msg.result;
+          current.eta = null;
+          chrome.storage.local.get({ rtLenses: null, rtAskFirst: true, rtReads: {} }, (prefs) => {
+            try {
+              renderResult(msg.result, prefs);
+            } catch (e) {
+              console.error("Track Record:", e);
+              renderError("Something went wrong showing this profile.", "retry");
+            }
+          });
+        } else if (msg.type === "error") {
+          settled = true;
+          stopTimers();
+          renderError(msg.message, msg.code);
+        }
+      });
+      port.onDisconnect.addListener(() => {
+        if (settled || !isCurrent()) return;
+        stopTimers();
+        renderError("Lost the connection to the extension.", "retry");
+      });
+      if (action === "lookup") {
+        lookupTimer = setTimeout(() => {
+          if (settled || !isCurrent()) return;
+          renderError("This should take a moment, but the extension didn't respond.", "retry");
+        }, LOOKUP_TIMEOUT_MS);
       }
-    });
-    port.postMessage({ action, depth, name: sel.name, context: sel.context });
+      port.postMessage({ action, depth, name: sel.name, context: sel.context });
+    } catch (e) {
+      stopTimers();
+      if (/context invalidated/i.test(e?.message || "") || !chrome.runtime?.id) {
+        renderError("Track Record was just updated. Refresh this page to use it.", "stale");
+      } else {
+        console.error("Track Record:", e);
+        renderError("Couldn't reach the extension.", "retry");
+      }
+    }
   }
 
   const loadingHtml = (text) =>
     `<div class="status" role="status"><span class="spinner"></span><p>${esc(text)}</p></div>`;
 
+  const generatingHtml = (text) => `
+    <div class="status generating"><span class="spinner"></span><div>
+      <p>${esc(text)}</p>
+      <p class="eta-left" role="timer"></p>
+      <p class="eta-detail"></p>
+    </div></div>`;
+
   function closeCard() {
+    stopTimers();
+    chatPort?.disconnect(); // an answer already on its way is still saved
+    chatPort = null;
     current = null;
     port?.disconnect();
     port = null;
@@ -195,7 +318,11 @@
     const action =
       code === "no-key"
         ? `<button class="link" data-act="options" type="button">Open options</button>`
-        : `<div class="gen">${generateButtons()}</div>`;
+        : code === "stale"
+          ? `<button class="primary" data-act="refresh" type="button">Refresh this page</button>`
+          : code === "retry"
+            ? `<button class="primary" data-act="retry" type="button">Try again</button>`
+            : `<div class="gen">${generateButtons()}</div>`;
     render(shell(esc(current.name), "", `<div class="status error" role="alert"><p>${esc(message)}</p>${action}</div>`));
   }
 
@@ -206,10 +333,12 @@
   // ---------- profile ----------
 
   // r: { name, ai, mine, source: "collection" | "generated" | "none", hasKey }
-  // lenses: the reader's focus (from options); quotes matching it come first.
+  // prefs: the reader's focus (quotes matching it come first), whether to ask
+  // for their read first, and the reads they've already given.
   // The card reads top to bottom: who they are, in their words, the specific
-  // claims that were checked, and finally the overall rating.
-  function renderResult(r, lenses) {
+  // claims that were checked, the reader's own read, and finally the rating.
+  function renderResult(r, prefs = {}) {
+    const lenses = prefs.rtLenses;
     const ai = r.ai;
     const mine = r.mine || {};
     const found = !!ai?.found;
@@ -254,8 +383,8 @@
       const why = ai
         ? "Couldn't find enough public writing by a public figure with this name to say anything fair."
         : r.source === "collection"
-          ? `${r.name} is on the list but hasn't been evaluated yet.`
-          : `${r.name} isn't in the collection yet.`;
+          ? `${r.name} hasn't been evaluated yet. That says nothing either way about how reliable they are.`
+          : `${r.name} isn't in the collection yet. That says nothing either way about how reliable they are.`;
       top += `
         <div class="status"><div>
           <p>${esc(why)}</p>
@@ -268,7 +397,9 @@
       ? `<h3>In their words</h3><ol class="quotes">${quotes
           .map((q, i) => {
             const meta = [q.topic, q.source || host(q.url), fmtDate(q.date)].filter(Boolean).map(esc);
-            if (!q.verified)
+            if (q.confirmedOnX) meta.push(`<span title="These exact words were checked against the post on X.">confirmed on X</span>`);
+            else if (q.unverifiedReason) meta.push(`<span class="unverified" title="${esc(q.unverifiedReason)}">not confirmed</span>`);
+            else if (!q.verified)
               meta.push(`<span class="unverified" title="The source page was found, but these exact words couldn't be matched in it.">not matched word-for-word</span>`);
             return `
           <li data-q="${esc(q.id)}">
@@ -310,7 +441,7 @@
     const shown = sortedClaims.slice(0, CLAIMS_SHOWN);
     const folded = sortedClaims.slice(CLAIMS_SHOWN);
     const claims = sortedClaims.length
-      ? `<h3>Claims checked</h3><ul class="items claims">${shown.map(claimItem).join("")}</ul>${
+      ? `<h3>Claims checked</h3>${tallyHtml(sortedClaims)}<ul class="items claims">${shown.map(claimItem).join("")}</ul>${
           folded.length
             ? `<details class="more"><summary>Show ${folded.length} more</summary><ul class="items claims">${folded.map(claimItem).join("")}</ul></details>`
             : ""
@@ -318,22 +449,35 @@
       : "";
 
     const rt = rating ? RATING[rating] || RATING.uncertain : null;
-    const verdict = rt
-      ? `
-        <div class="verdict-bar">
-          <span class="rtag r${rt.step}"><span class="dot" aria-hidden="true"></span>${rt.label}</span>
-          ${ratingReason ? `<p class="reason">${esc(ratingReason)}</p>` : ""}
-        </div>`
-      : "";
+    const displayName = (found && ai.name) || r.name;
+    const readKey = normName(displayName);
+    const verdictInfo = rating && {
+      rating,
+      reason: ratingReason,
+      evidence: evidenceLine(claimList, own ? "" : mine.ratingBasis),
+      name: displayName,
+      readKey,
+    };
+    const priorRead = prefs.rtReads?.[readKey];
+    const hasRead = priorRead && priorRead.tool === rating;
+    const asking = rating && prefs.rtAskFirst !== false && !hasRead;
+    const verdict = !rating
+      ? ""
+      : asking
+        ? askHtml(verdictInfo)
+        : revealHtml(verdictInfo, hasRead ? priorRead.choice : null);
 
     render(
       shell(
-        esc((found && ai.name) || r.name),
+        esc(displayName),
         esc((own ? found && ai.identity : mine.identity || (found && ai.identity)) || ""),
-        `${top}${quotesHtml}${claims}${verdict}`,
+        `${top}${quotesHtml}${claims}${verdict}${hasContent ? chatHtml(r, displayName, asking) : ""}`,
         hasContent || ai ? footerHtml(r) : "",
       ),
     );
+
+    if (rating) wireRead(verdictInfo);
+    if (hasContent) wireChat(r, displayName);
 
     // Clicking a reference number scrolls to and highlights its quote.
     for (const b of cardRoot.querySelectorAll(".ref")) {
@@ -345,6 +489,280 @@
         setTimeout(() => li.classList.remove("flash"), 1200);
         li.querySelector("a")?.focus({ preventScroll: true });
       });
+    }
+  }
+
+  // ---------- the reader's own read, then the rating ----------
+
+  const readChoices = Object.entries(RATING).filter(([id]) => id !== "reliable" && id !== "unreliable");
+
+  function askHtml(v) {
+    return `
+      <div class="verdict-bar ask" data-verdict>
+        <p class="ask-title">Your read first</p>
+        <p class="reason">From the evidence above, how much weight would you give what ${esc(v.name)} says? You'll see Track Record's rating next.</p>
+        <div class="choices" role="group" aria-label="Your read of ${esc(v.name)}">
+          ${readChoices.map(([id, c]) => `<button class="choice" type="button" data-read="${id}">${c.label}</button>`).join("")}
+        </div>
+        <button class="link skip" type="button" data-read="skip">Skip and show the rating</button>
+      </div>`;
+  }
+
+  function revealHtml(v, choice) {
+    const rt = RATING[v.rating] || RATING.uncertain;
+    const yours = choice && choice !== "skip" ? RATING[choice] : null;
+    let compare = "";
+    if (yours) {
+      const differs = yours.step !== rt.step;
+      compare = `
+        <p class="compare">You said <strong>${yours.label}</strong>.
+          ${differs
+            ? `${yours.step < rt.step ? "You trust them more than this rating does." : "You trust them less than this rating does."} Your read may be the better one. <button class="link" type="button" data-act="report">Tell us why</button>`
+            : "You and Track Record agree."}
+        </p>`;
+    }
+    return `
+      <div class="verdict-bar" data-verdict>
+        <span class="rtag r${rt.step}"><span class="dot" aria-hidden="true"></span>${rt.label}</span>
+        ${compare}
+        ${v.reason ? `<p class="reason">${esc(v.reason)}</p>` : ""}
+        <p class="evidence"><strong>Evidence: ${v.evidence.level}.</strong> ${esc(v.evidence.text)}</p>
+        <p class="means">${RATING_MEANS[rt.step]} It judges factual claims and predictions, not values or politics. <button class="link" type="button" data-act="methodology">How ratings are decided</button></p>
+      </div>`;
+  }
+
+  function wireRead(v) {
+    for (const b of cardRoot.querySelectorAll("[data-read]")) {
+      b.addEventListener("click", () => {
+        const choice = b.dataset.read;
+        chrome.storage.local.get({ rtReads: {} }, ({ rtReads }) => {
+          rtReads[v.readKey] = { name: v.name, choice, tool: v.rating, at: new Date().toISOString() };
+          chrome.storage.local.set({ rtReads });
+        });
+        const box = cardRoot.querySelector("[data-verdict]");
+        const holder = document.createElement("div");
+        holder.innerHTML = revealHtml(v, choice);
+        const next = holder.firstElementChild;
+        box.replaceWith(next);
+        wireButtons(next);
+        const chatBox = cardRoot.querySelector(".chat");
+        if (chatBox) chatBox.hidden = false;
+        next.scrollIntoView({ block: "nearest" });
+      });
+    }
+  }
+
+  // How much the rating has to stand on, separate from what the rating says.
+  // A hand-written basis names an independently kept record (a contest, a
+  // leaderboard, a fact-checker's tally); otherwise it's only the resolved claims.
+  function evidenceLine(claims, basis) {
+    const resolved = claims.filter((c) => c.outcome && c.outcome !== "open").length;
+    const count = `${resolved} resolved claim${resolved === 1 ? "" : "s"}`;
+    if (basis) return { level: "strong", text: `${basis}, plus ${count} shown here.` };
+    if (resolved >= MIN_RESOLVED) return { level: "moderate", text: `${count} shown here, with no independently scored record.` };
+    return { level: "thin", text: `Only ${count} and no independently scored record.` };
+  }
+
+  // One mark per claim, so a small sample looks small.
+  function tallyHtml(claims) {
+    const parts = [
+      ["correct", "held up"],
+      ["partial", "partly"],
+      ["incorrect", "missed"],
+      ["open", "still open"],
+    ]
+      .map(([id, word]) => ({ id, word, list: claims.filter((c) => c.outcome === id) }))
+      .filter((p) => p.list.length);
+    if (!parts.length) return "";
+    const units = parts
+      .flatMap((p) => p.list.map((c) => `<span class="unit ${p.id}" title="${esc(`${p.word[0].toUpperCase()}${p.word.slice(1)}: ${c.text}`)}"></span>`))
+      .join("");
+    const key = parts.map((p) => `<span class="key"><span class="unit ${p.id}" aria-hidden="true"></span>${p.list.length} ${p.word}</span>`).join("");
+    return `
+      <div class="tally">
+        <div class="units" aria-hidden="true">${units}</div>
+        <p class="tally-key">${key}</p>
+        <p class="tally-note">Selected claims, not a random sample of what they've said.</p>
+      </div>`;
+  }
+
+  // ---------- asking about the card ----------
+
+  const CHAT_SUGGESTIONS = ["What's the strongest case against this rating?", "Which evidence here is weakest?"];
+
+  const msgHtml = (m) => `
+    <li class="msg ${m.role === "user" ? "user" : "assistant"}">
+      <p class="msg-text">${esc(m.text)}</p>
+      ${sourcesHtml(m.sources)}
+    </li>`;
+
+  const sourcesHtml = (sources) =>
+    sources?.length
+      ? `<p class="msg-sources">${sources
+          .filter((s) => safeUrl(s.url))
+          .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || host(s.url))}</a>`)
+          .join(" · ")}</p>`
+      : "";
+
+  // Hidden until the reader has given their read, so the conversation can't
+  // hand them the rating first.
+  function chatHtml(r, name, hidden) {
+    const log = r.chat || [];
+    const composer = r.hasKey
+      ? `
+        ${log.length ? "" : `<div class="chat-suggest">${CHAT_SUGGESTIONS.map((q) => `<button class="choice" type="button" data-suggest="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}
+        <form class="chat-form">
+          <textarea rows="2" aria-label="Ask about ${esc(name)}" placeholder="Ask a question…" required></textarea>
+          <button class="primary" type="submit">Ask</button>
+        </form>
+        <p class="chat-error" role="alert" hidden></p>`
+      : `<p class="chat-hint">To ask questions here, <button class="link" data-act="options" type="button">add your Anthropic API key</button>.</p>`;
+    return `
+      <section class="chat"${hidden ? " hidden" : ""}>
+        <h3>Ask about ${esc(name)}</h3>
+        <ol class="chat-log">${log.map(msgHtml).join("")}</ol>
+        <div class="chat-body">
+          ${composer}
+          <p class="chat-foot">
+            <span class="chat-saved">Saved in this browser, not in your Claude account.</span>
+            <span class="chat-tools"${log.length ? "" : " hidden"}>
+              <button class="link" data-chat="copy" type="button">Copy conversation</button>
+              <button class="link" data-chat="clear" type="button">Clear</button>
+            </span>
+          </p>
+        </div>
+      </section>`;
+  }
+
+  function wireChat(r, name) {
+    const box = cardRoot.querySelector(".chat");
+    if (!box) return;
+    const form = box.querySelector(".chat-form");
+    const input = form?.querySelector("textarea");
+    const log = box.querySelector(".chat-log");
+    const errorEl = box.querySelector(".chat-error");
+    const tools = box.querySelector(".chat-tools");
+    r.chat ||= [];
+
+    const add = (m) => {
+      const holder = document.createElement("ol");
+      holder.innerHTML = msgHtml(m);
+      const li = holder.firstElementChild;
+      log.append(li);
+      li.scrollIntoView({ block: "nearest" });
+      return li;
+    };
+    const showError = (text) => {
+      errorEl.textContent = text;
+      errorEl.hidden = !text;
+    };
+
+    function ask(text) {
+      if (!text || form.dataset.busy) return;
+      showError("");
+      form.dataset.busy = "1";
+      form.querySelector("button").disabled = true;
+      input.value = "";
+      box.querySelector(".chat-suggest")?.remove();
+      add({ role: "user", text });
+      const li = add({ role: "assistant", text: "Thinking…" });
+      li.classList.add("pending");
+      const textEl = li.querySelector(".msg-text");
+      let streamed = "";
+
+      let settled = false;
+      const finish = () => {
+        settled = true;
+        delete form.dataset.busy;
+        form.querySelector("button").disabled = false;
+      };
+      const fail = (message) => {
+        if (settled) return;
+        finish();
+        li.previousElementSibling?.remove();
+        li.remove();
+        input.value = text; // nothing was saved, so give the question back
+        showError(message);
+      };
+
+      try {
+        chatPort = chrome.runtime.connect({ name: "rt-chat" });
+        const thisPort = chatPort;
+        thisPort.onMessage.addListener((msg) => {
+          if (thisPort !== chatPort) return;
+          if (msg.type === "searching") {
+            streamed = "";
+            li.classList.add("pending");
+            textEl.textContent = "Searching the web…";
+          } else if (msg.type === "delta") {
+            streamed += msg.text;
+            li.classList.remove("pending");
+            textEl.textContent = streamed;
+            li.scrollIntoView({ block: "nearest" });
+          } else if (msg.type === "done") {
+            finish();
+            li.classList.remove("pending");
+            textEl.textContent = msg.text;
+            li.insertAdjacentHTML("beforeend", sourcesHtml(msg.sources));
+            const at = new Date().toISOString();
+            r.chat.push({ role: "user", text, at }, { role: "assistant", text: msg.text, sources: msg.sources, at });
+            tools.hidden = false;
+            thisPort.disconnect();
+          } else if (msg.type === "error") {
+            fail(msg.message);
+          }
+        });
+        thisPort.onDisconnect.addListener(() => {
+          if (thisPort === chatPort) fail("Lost the connection to the extension. Try again.");
+        });
+        thisPort.postMessage({ name: r.name, text });
+      } catch {
+        fail("Track Record was just updated. Refresh this page to keep asking.");
+      }
+    }
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      ask(input.value.trim());
+    });
+    input?.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") e.stopPropagation(); // so the page's own shortcuts don't fire while typing
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        ask(input.value.trim());
+      }
+    });
+    for (const type of ["keyup", "keypress"]) input?.addEventListener(type, (e) => e.stopPropagation());
+    for (const b of box.querySelectorAll("[data-suggest]")) b.addEventListener("click", () => ask(b.dataset.suggest));
+
+    box.querySelector('[data-chat="copy"]').addEventListener("click", async (e) => {
+      const who = (m) => (m.role === "user" ? "You" : "Claude");
+      const body = r.chat.map((m) => `${who(m)}: ${m.text}${m.sources?.length ? `\nSources: ${m.sources.map((s) => s.url).join(", ")}` : ""}`);
+      const copied = await copyText([`Track Record conversation about ${name}`, ...body].join("\n\n"));
+      e.target.textContent = copied ? "Copied" : "Couldn't copy";
+      setTimeout(() => (e.target.textContent = "Copy conversation"), 1500);
+    });
+    box.querySelector('[data-chat="clear"]').addEventListener("click", () => {
+      chrome.runtime.sendMessage({ type: "rt-chat-clear", name: r.name });
+      r.chat = [];
+      log.replaceChildren();
+      tools.hidden = true;
+    });
+  }
+
+  // navigator.clipboard only exists on https pages, and the card runs on any page.
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = text;
+      cardRoot.querySelector(".card").append(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
     }
   }
 
@@ -376,29 +794,29 @@
           <span class="regen">${r.source === "generated" || ai ? "Regenerate" : "Add AI profile"}: ${generateButtons(false)}</span>
         </div>
         <form class="report" hidden>
-          <label for="rt-report">How does this assessment fall short?</label>
+          <label for="rt-report-kind">What's wrong?</label>
+          <select id="rt-report-kind">
+            <option>The rating doesn't fit the evidence</option>
+            <option>A quote is out of context</option>
+            <option>A claim's outcome is wrong</option>
+            <option>It's out of date</option>
+            <option>This is the wrong person</option>
+            <option>Something else</option>
+          </select>
+          <label for="rt-report">Tell us more</label>
           <textarea id="rt-report" rows="4" placeholder="e.g. this quote is out of context; this claim actually held up; the summary leaves out…" required></textarea>
           <div class="report-actions">
-            <button class="primary" type="submit">Send report</button>
+            <button class="primary" type="submit">Save report</button>
             <button class="link" data-act="report-cancel" type="button">Cancel</button>
           </div>
+          <p class="report-hint">Reports stay in this browser for now, so nobody else sees them yet.</p>
         </form>
-        <p class="report-done" role="status" hidden>Thanks. Your report is saved, and you can review it on the options page.</p>
+        <p class="report-done" role="status" hidden>Saved in this browser. You can review or copy it on the options page.</p>
       </footer>`;
   }
 
   function wireActions() {
-    for (const b of cardRoot.querySelectorAll("[data-act]")) {
-      b.addEventListener("click", () => {
-        const act = b.dataset.act;
-        if (act === "options") chrome.runtime.sendMessage({ type: "rt-open-options" });
-        else if (act === "methodology") chrome.runtime.sendMessage({ type: "rt-open-methodology" });
-        else if (act === "generate-quick") generate("quick");
-        else if (act === "generate-deep") generate("deep");
-        else if (act === "report") toggleReport(true);
-        else if (act === "report-cancel") toggleReport(false);
-      });
-    }
+    wireButtons(cardRoot);
     const form = cardRoot.querySelector("form.report");
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -411,6 +829,7 @@
           name: r.name || current?.name,
           source: r.source,
           rating: r.mine?.rating || r.ai?.rating || null,
+          kind: form.querySelector("select").value,
           text,
           page: location.href,
           at: new Date().toISOString(),
@@ -419,6 +838,25 @@
       form.hidden = true;
       cardRoot.querySelector(".report-done").hidden = false;
     });
+  }
+
+  function wireButtons(scope) {
+    for (const b of scope.querySelectorAll("[data-act]")) {
+      b.addEventListener("click", () => {
+        const act = b.dataset.act;
+        if (act === "options") chrome.runtime.sendMessage({ type: "rt-open-options" });
+        else if (act === "methodology") chrome.runtime.sendMessage({ type: "rt-open-methodology" });
+        else if (act === "generate-quick") generate("quick");
+        else if (act === "generate-deep") generate("deep");
+        else if (act === "refresh") location.reload();
+        else if (act === "retry") {
+          render(shell(esc(current.name), "", loadingHtml(`Looking up ${current.name}…`)));
+          send("lookup");
+        }
+        else if (act === "report") toggleReport(true);
+        else if (act === "report-cancel") toggleReport(false);
+      });
+    }
   }
 
   function toggleReport(open) {
@@ -436,7 +874,7 @@
   // when the quote was verified; otherwise just to the page.
   function quoteLink(q) {
     if (!safeUrl(q.url)) return "#";
-    if (!q.verified) return q.url;
+    if (!q.verified || q.confirmedOnX) return q.url; // X pages don't support linking to words
     const first = q.text.split("…")[0].trim().split(/\s+/).slice(0, 10).join(" ");
     if (!first) return q.url;
     const frag = encodeURIComponent(first).replace(/-/g, "%2D");
@@ -473,6 +911,7 @@
       return "";
     }
   }
+  const normName = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
   const safeUrl = (u) => /^https?:\/\//i.test(u || "");
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

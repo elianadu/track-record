@@ -3,9 +3,10 @@
 A Chrome extension: highlight a person's name on any page, click the **Track record** button that appears (or right-click → *Track record for "…"*), and a card opens with:
 
 - **Who they are**: a few sentences covering everything they're known for, not just one topic.
-- **A reliability rating** on a five-step scale (highly reliable → highly unreliable), with tendencies as tags. This appears once an AI profile has been collected.
+- **Your read, then a reliability rating** on a five-step scale (highly reliable → highly unreliable). The card asks what you make of the evidence first (skippable, and can be turned off in options), then shows the rating, why, how strong the evidence is, and what the label means. The rule is on the methodology page.
 - **In their words**: quotes that stand on their own and represent their views across topics. Each links to its source, opened at the exact words.
 - **Claims checked**: specific, checkable claims they've made, what actually happened, and links to the claim and the evidence. Resolved claims come first.
+- **Ask about them**: with your own API key, a conversation with Claude about the card, one per person, saved in this browser (`chat:<name>` in `chrome.storage.local`). It appears after you've given your read or skipped it. Claude.ai history isn't available to third-party apps, so use **Copy conversation** to take one elsewhere.
 
 Profiles come from a **collection bundled with the extension**, so reading them is free and needs no API key. Anyone who adds their own Anthropic API key can also **Generate** a profile for a name that isn't in the collection, or a fresh one for a name that is. Generated profiles are saved in that reader's browser and take priority over the collection's for that person.
 
@@ -31,6 +32,7 @@ Each person has one file, e.g. `data/profiles/cotra.json`:
     "identity": "One line under the name",
     "summary": "A few sentences on who they are",
     "note": "", "noteSource": "",        // optional callout, e.g. a fact-checker scorecard
+    "ratingBasis": "",                   // optional: the independently kept record behind the rating; makes the evidence "strong"
     "quotes": [ { "text": "…", "url": "https://…", "source": "…", "date": "2024-05", "topic": "Trade", "lenses": ["tone"], "note": "" } ],
     "claims": [ { "text": "…", "made": "2024-12", "outcome": "incorrect", "note": "what actually happened", "source": "https://where-they-said-it", "checkSource": "https://evidence" } ]
   },
@@ -54,7 +56,7 @@ node scripts/collect.mjs --focus "AI and jobs" --lenses track-record,policy
 
 This uses Claude Sonnet (`claude-sonnet-5`) with web search and web fetch, 3 people at a time, a minute or two each. Before a profile is replaced, the old one is copied to `data/profiles/archive/<id>/`, so nothing collected is lost. The script prints each person's rating and how many quotes matched their sources word-for-word. Read through new profiles before shipping them.
 
-**Quotes and claims are checked.** A quote is dropped if its URL isn't a page Claude actually fetched or saw in search results, and any tendency left with no quotes is dropped too. A claim is dropped unless both its source and its evidence are pages Claude actually saw. Quotes found word-for-word in the fetched page link straight to those words. Others are labelled *not matched word-for-word*.
+**Quotes and claims are checked.** A quote is dropped if its URL isn't a page Claude actually fetched or saw in search results, and any tendency left with no quotes is dropped too. Quotes linking to an X post are checked against the post through X's public embed service, which needs no key: they're labelled *confirmed on X*, labelled *not confirmed* if the account can't be tied to the person or the post can't be read, or dropped if the words don't match. Run `node scripts/check-x-quotes.mjs` to check hand-picked X quotes the same way. A claim is dropped unless both its source and its evidence are pages Claude actually saw. Quotes found word-for-word in the fetched page link straight to those words. Others are labelled *not matched word-for-word*.
 
 ## Focus ("lenses")
 
@@ -73,8 +75,9 @@ Every collected quote is tagged with the lenses it speaks to. On the options pag
 - `src/research.js`: the prompt, lenses, research loop, and quote checking. Shared by the extension and the collect script, so they can't drift apart.
 - `src/background.js`: answers lookups from the collection, and runs Generate with the reader's key.
 - `src/content.js`, `src/styles.js`: the selection button and the card.
+- `src/eta.js`: the live time estimate shown while generating, calibrated from this browser's past runs.
 - `options.html`, `options.js`: focus settings, API key, clearing generated profiles, and error reports.
 - `methodology.html`: how cards are made and where they fall short (the card's "?" button).
 - `people.html`, `people.js`: everyone in the collection, with rating and last-updated date, read from `data/profiles/index.json`.
 
-Known limits: X/Twitter pages mostly can't be fetched, so tweets only appear when quoted somewhere fetchable. The rating is Claude's judgement and can be wrong.
+Known limits: Claude can't browse X, so posts only appear when they're linked or quoted somewhere it can read. Checked claims still need sources Claude actually saw, so X posts can back quotes but not claims. The rating is Claude's judgement and can be wrong.

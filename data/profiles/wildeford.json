@@ -11,10 +11,10 @@
     "identity": "Top forecaster; writes The Power Law",
     "summary": "Forecaster and AI-policy writer who co-founded and co-led Rethink Priorities, an effective-altruist research organization. He writes The Power Law on AI, national security, chip export controls, and US–China competition. He's among the most decorated forecasters on Metaculus and won the 2025 ACX–Metaculus tournament out of 2,975 entrants. He describes himself as a \"nothing ever happens\" forecaster who bets against dramatic headlines, while taking rapid AI progress and its risks seriously.",
     "rating": "highly-reliable",
-    "ratingReason": "Won the 2025 ACX–Metaculus forecasting tournament out of 2,975 entrants after top-20 finishes in 2022–2024; his checked AI claims are few and mixed.",
-    "updatedAt": "2026-10-07",
-    "note": "",
-    "noteSource": "",
+    "ratingReason": "Won the 2025 ACX–Metaculus forecasting contest out of 2,975 entrants after regular top-20 finishes; the AI claims checked here are few and mixed, and don't outweigh that scored record.",
+    "updatedAt": "2026-11-04",
+    "note": "Finished first of 2,975 entrants in the 2025 ACX–Metaculus contest, and the contest's organizer says he regularly places around the top 20. The hand-checked claims below are a small selection, not that scored record.",
+    "noteSource": "https://www.astralcodexten.com/p/open-thread-419",
     "quotes": [
       {
         "text": "I generally have a \"nothing ever happens\" approach to forecasting, which is right most of the time but painfully wrong when things actually do happen.",
@@ -144,7 +144,8 @@
         "note": "TIME's actual 2025 pick was \"Architects of AI\"; Polymarket and Kalshi both ruled this didn't satisfy the literal \"Artificial Intelligence\" market question and resolved it NO, validating his skepticism.",
         "source": "https://blog.peterwildeford.com/p/3-top-forecaster-nothing-ever-happens"
       }
-    ]
+    ],
+    "ratingBasis": "A multi-year, independently scored forecasting contest record"
   },
   "ai": null
 }

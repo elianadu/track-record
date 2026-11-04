@@ -121,6 +121,8 @@ const RT_STYLES = {
     @keyframes spin { to { transform: rotate(360deg); } }
     .status.error { color: var(--ink); flex-direction: column; gap: 10px; }
     .status .hint { margin-top: 6px; font-size: 12.5px; }
+    .eta-left { margin-top: 6px !important; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .eta-detail { margin-top: 2px !important; font-size: 12px; font-variant-numeric: tabular-nums; }
     .primary {
       all: unset; cursor: pointer;
       display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 6px;
@@ -153,6 +155,62 @@ const RT_STYLES = {
     .rtag.r4 { color: var(--r4); }
     .rtag.r5 { color: var(--r5); }
     .reason { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+    .ask-title { margin: 0; font-size: 13px; font-weight: 650; }
+    .ask .reason { margin-top: 2px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .choice {
+      all: unset; cursor: pointer; box-sizing: border-box;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--rule);
+    }
+    .choice:hover { background: var(--wash); }
+    .choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .skip { display: inline-block; margin-top: 10px; font-size: 12px; }
+    .compare { margin: 8px 0 0; font-size: 13px; }
+    .evidence, .means { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+    .evidence strong { color: var(--ink); font-weight: 600; }
+    .means .link { white-space: normal; }
+
+    /* asking about the card */
+    .chat[hidden] { display: none; }
+    .chat-log { list-style: none; margin: 0; padding: 0 18px; }
+    .msg { padding: 4px 0 8px; }
+    .msg-text { margin: 0; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .msg.user .msg-text { font-weight: 600; }
+    .msg.pending .msg-text { color: var(--muted); }
+    .msg-sources { margin: 4px 0 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    .msg-sources a { color: inherit; }
+    .chat-body { padding: 0 18px 12px; }
+    .chat-suggest { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .chat-suggest .choice { font-weight: 500; font-size: 12px; }
+    .chat-form textarea {
+      display: block; box-sizing: border-box; width: 100%; resize: vertical;
+      font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink); background: var(--wash);
+      border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px;
+    }
+    .chat-form textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+    .chat-form .primary { margin-top: 8px; }
+    .chat-form .primary:disabled { opacity: 0.5; cursor: default; }
+    .chat-error { margin: 8px 0 0; font-size: 12.5px; color: var(--caution); }
+    .chat-hint { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); }
+    .chat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+    .chat-tools[hidden] { display: none; }
+    .chat-tools .link { margin-left: 6px; }
+
+    /* one mark per claim, so the sample size is visible */
+    .tally { padding: 0 18px 6px; }
+    .units { display: flex; flex-wrap: wrap; gap: 2px; }
+    .unit { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--r3); }
+    .unit.correct { background: var(--r1); }
+    /* half filled: reads as "partly" and doesn't rely on hue alone */
+    .unit.partial { background: linear-gradient(135deg, var(--r4) 50%, transparent 50%); box-shadow: inset 0 0 0 1px var(--r4); }
+    .unit.incorrect { background: var(--r5); }
+    .unit.open { background: transparent; box-shadow: inset 0 0 0 1px var(--r3); }
+    .tally-key { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 6px 0 0; font-size: 12px; color: var(--ink); }
+    .key { display: inline-flex; align-items: center; gap: 4px; }
+    .tally-note { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
     .note { margin: 10px 0 0; padding: 8px 10px; border-radius: 6px; background: var(--wash); font-size: 12.5px; }
     .note-lbl { font-weight: 600; }
     .note a { color: inherit; }
@@ -233,6 +291,15 @@ const RT_STYLES = {
     .regen .dim { display: none; }
     form.report { margin-top: 10px; }
     form.report label { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+    form.report label + select { margin-bottom: 8px; }
+    form.report select {
+      box-sizing: border-box; width: 100%; padding: 5px 6px;
+      font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink); background: var(--wash);
+      border: 1px solid var(--rule); border-radius: 6px;
+    }
+    form.report select:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+    .report-hint { margin: 8px 0 0; }
     form.report textarea {
       box-sizing: border-box; width: 100%; resize: vertical;
       font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

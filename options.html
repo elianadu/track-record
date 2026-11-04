@@ -65,6 +65,19 @@
     <span class="saved" id="focusStatus" role="status"></span>
   </div>
 
+  <h2>Your read first</h2>
+  <p>
+    Cards can ask what you make of the evidence before showing Track Record's rating, so you form your own view
+    first. You can always skip. Your reads stay in this browser.
+  </p>
+  <label class="check"><input type="checkbox" id="askFirst"> <span>Ask for my read before showing the rating</span></label>
+  <p id="readsInfo">Counting…</p>
+  <div class="actions">
+    <button id="copyReads">Copy reads as CSV</button>
+    <button id="clearReads">Clear reads</button>
+    <span class="saved" id="readsStatus" role="status"></span>
+  </div>
+
   <h2>Generate profiles with your own API key (optional)</h2>
   <p>
     The collection's profiles are free and need no key. To profile someone who isn't in the collection, or to get
@@ -85,8 +98,21 @@
     <button id="clear">Clear generated profiles</button>
   </div>
 
+  <h2>Conversations</h2>
+  <p>
+    Questions you've asked on the cards, one conversation per person. They use your API key and are saved in this
+    browser, not in your Claude account, so copy them if you want them elsewhere. Each question sends the card, your
+    earlier messages about that person, and your new question to Claude.
+  </p>
+  <p id="chatsInfo">Counting…</p>
+  <div class="actions">
+    <button id="copyChats">Copy all as text</button>
+    <button id="clearChats">Clear conversations</button>
+    <span class="saved" id="chatsStatus" role="status"></span>
+  </div>
+
   <h2>Error reports</h2>
-  <p>Reports sent from the cards' <strong>Report an error</strong> button, newest first.</p>
+  <p>Reports saved from the cards' <strong>Report an error</strong> button, newest first. They stay in this browser, so copy them to share them.</p>
   <ol id="reports" class="reports"></ol>
   <div class="actions">
     <button id="copyReports">Copy all as text</button>

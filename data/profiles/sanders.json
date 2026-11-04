@@ -13,7 +13,7 @@
     "summary": "Senator from Vermont since 2007 after 16 years in the House, making him the longest-serving independent in congressional history, and before that mayor of Burlington. A self-described democratic socialist, he ran for the Democratic presidential nomination in 2016 and 2020. His message has stayed unusually consistent for decades: inequality, a \"billionaire class\" that dominates politics, Medicare for All, and power for workers. Lately he applies it to AI (proposing public ownership of half the big AI companies) and to ending US military aid to Netanyahu's government. He argues with sweeping statistics; fact-checkers usually find the direction right and the numbers sometimes stretched.",
     "rating": "somewhat-reliable",
     "ratingReason": "About three-quarters of his fact-checked statements are rated Half True or better and none Pants on Fire; his statistics usually point the right way but are sometimes stretched.",
-    "updatedAt": "2026-10-07",
+    "updatedAt": "2026-11-04",
     "note": "PolitiFact has rated 181 of his statements: 21 True, 64 Mostly True, 49 Half True, 28 Mostly False, 19 False, 0 Pants on Fire. Fact-checkers choose which statements to check, so this isn't a random sample.",
     "noteSource": "https://www.politifact.com/personalities/bernie-sanders/",
     "quotes": [
@@ -107,7 +107,8 @@
         "source": "https://www.sanders.senate.gov/press-releases/news-sanders-releases-report-on-big-tech-oligarchs-war-against-workers-warns-ai-could-eliminate-nearly-100-million-u-s-jobs/",
         "checkSource": "https://www.sanders.senate.gov/press-releases/news-sanders-releases-report-on-big-tech-oligarchs-war-against-workers-warns-ai-could-eliminate-nearly-100-million-u-s-jobs/"
       }
-    ]
+    ],
+    "ratingBasis": "PolitiFact's tally of 181 checked statements"
   },
   "ai": null
 }
