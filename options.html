@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Track Record — reliability weights</title>
+<title>Track Record — settings</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -18,40 +18,82 @@
     max-width: 560px;
   }
   h1 { font-size: 18px; margin: 0 0 4px; }
-  p.intro { color: var(--muted); margin: 0 0 24px; }
-  .axis { padding: 14px 0; border-top: 1px solid var(--rule); }
-  .axis:first-of-type { border-top: none; }
-  .axis-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .axis-head label { font-weight: 600; }
-  .axis-head .pct { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .axis p { margin: 4px 0 8px; color: var(--muted); font-size: 12.5px; }
-  input[type="range"] { width: 100%; accent-color: var(--focus); }
-  .actions { margin-top: 20px; display: flex; gap: 10px; align-items: center; }
+  h2 { font-size: 14px; margin: 28px 0 4px; }
+  p { color: var(--muted); margin: 0 0 12px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input[type="password"] {
+    width: 100%; font: inherit; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--rule); background: var(--wash); color: var(--ink);
+  }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .actions { margin-top: 10px; display: flex; gap: 10px; align-items: center; }
   button {
     font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--rule);
     background: var(--wash); color: var(--ink); cursor: pointer;
   }
   button:hover { background: var(--rule); }
-  .saved { color: var(--muted); font-size: 12.5px; opacity: 0; transition: opacity 200ms; }
-  .saved.show { opacity: 1; }
+  .saved { color: var(--muted); font-size: 12.5px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: normal; padding: 6px 0; cursor: pointer; }
+  .check input { margin-top: 3px; accent-color: var(--focus); }
+  .check small { color: var(--muted); }
+  a { color: var(--focus); }
+  .reports { padding-left: 20px; margin: 0; }
+  .reports li { padding: 8px 0; border-top: 1px solid var(--rule); }
+  .reports li:first-child { border-top: none; }
+  .reports .meta { color: var(--muted); font-size: 12.5px; }
+  .reports .text { white-space: pre-wrap; }
+  textarea {
+    width: 100%; min-height: 64px; font: inherit; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--rule); background: var(--wash); color: var(--ink); resize: vertical;
+  }
 </style>
 </head>
 <body>
-  <h1>Reliability weights</h1>
-  <p class="intro">
-    Each person's reliability score blends five axes. Drag to change how much each one counts —
-    changes apply immediately, everywhere the extension is active. Weights are relative to each
-    other, so they don't need to add up to 100.
+  <h1>Track Record</h1>
+  <p>Highlight a person's name on any page, then click <strong>Track record</strong> (or right-click → Track record for…). <a href="methodology.html" target="_blank">How the cards are made</a> · <a href="people.html" target="_blank">Everyone evaluated</a></p>
+
+  <h2>What do you care about most?</h2>
+  <p>
+    Quotes about the things you tick are shown first on every card. When you generate a profile yourself,
+    the research also focuses on them.
   </p>
-
-  <div id="axes"></div>
-
+  <div id="lenses"></div>
+  <label for="focus" style="margin-top:12px">Anything else to focus on when generating</label>
+  <textarea id="focus" placeholder="e.g. their views on AI and jobs; anything they've said about open-source models"></textarea>
   <div class="actions">
-    <button id="reset">Reset to equal weights</button>
-    <span class="saved" id="saved">Saved</span>
+    <button id="resetFocus">Reset to defaults</button>
+    <span class="saved" id="focusStatus" role="status"></span>
   </div>
 
-  <script src="src/axes.js"></script>
-  <script src="options.js"></script>
+  <h2>Generate profiles with your own API key (optional)</h2>
+  <p>
+    The collection's profiles are free and need no key. To profile someone who isn't in the collection, or to get
+    a fresh take on someone who is, the card's <strong>Generate</strong> button researches them with Claude Sonnet,
+    billed to your Anthropic API key. That usually costs tens of cents and takes a minute or two. The name and the
+    paragraph around it are sent too, so Claude can tell which person you mean. Your key stays in this browser.
+  </p>
+  <label for="key">API key</label>
+  <input type="password" id="key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+  <div class="actions">
+    <button id="save">Save key</button>
+    <span class="saved" id="keyStatus" role="status"></span>
+  </div>
+
+  <h2>Profiles you've generated</h2>
+  <p id="cacheInfo">Counting…</p>
+  <div class="actions">
+    <button id="clear">Clear generated profiles</button>
+  </div>
+
+  <h2>Error reports</h2>
+  <p>Reports sent from the cards' <strong>Report an error</strong> button, newest first.</p>
+  <ol id="reports" class="reports"></ol>
+  <div class="actions">
+    <button id="copyReports">Copy all as text</button>
+    <button id="clearReports">Clear reports</button>
+    <span class="saved" id="reportStatus" role="status"></span>
+  </div>
+
+  <script type="module" src="options.js"></script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+{
+  "id": "trump",
+  "name": "Donald Trump",
+  "aliases": [
+    "Donald Trump",
+    "Donald J. Trump",
+    "Trump"
+  ],
+  "hint": "President of the United States (45th and 47th)",
+  "focus": "",
+  "mine": {
+    "identity": "45th and 47th President of the United States",
+    "summary": "Real-estate developer and former host of The Apprentice who entered politics in 2015, won the presidency in 2016, lost in 2020, and won again in 2024. He defines himself through \"America First\": tariffs as a central economic tool, hard-line immigration enforcement, deregulation (including of AI), and skepticism of alliances and foreign aid. He speaks in superlatives and off-the-cuff riffs, and attacks opponents and the press directly. Fact-checkers rate most of his checked statements as false or mostly false, especially about elections and the economy, though some of his specific claims check out.",
+    "rating": "highly-unreliable",
+    "ratingReason": "PolitiFact rates about 78% of his checked statements Mostly False or worse, including 230 Pants on Fire, with repeated false claims about elections.",
+    "updatedAt": "2026-10-07",
+    "note": "PolitiFact has rated 1,178 of his statements: 36 True, 87 Mostly True, 135 Half True, 225 Mostly False, 465 False, 230 Pants on Fire. Fact-checkers choose which statements to check, so this isn't a random sample.",
+    "noteSource": "https://www.politifact.com/personalities/donald-trump/",
+    "quotes": [
+      {
+        "text": "From this moment on, America's decline is over.",
+        "url": "https://www.pbs.org/newshour/politics/transcript-read-trumps-full-second-inaugural-address",
+        "source": "Second inaugural address (PBS transcript)",
+        "date": "2025-01",
+        "topic": "America's direction",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "During every single day of the Trump administration, I will, very simply, put America first.",
+        "url": "https://www.pbs.org/newshour/politics/transcript-read-trumps-full-second-inaugural-address",
+        "source": "Second inaugural address (PBS transcript)",
+        "date": "2025-01",
+        "topic": "America First",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "To me, the most beautiful word in the dictionary is tariff",
+        "url": "https://cbsnews.com/chicago/news/donald-trump-economic-club-chicago-interview",
+        "source": "Economic Club of Chicago interview (CBS News)",
+        "date": "2024-10",
+        "topic": "Trade",
+        "lenses": [
+          "policy",
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "We will measure our success not only by the battles we win but also by the wars that we end -- and perhaps most importantly, the wars we never get into.",
+        "url": "https://www.pbs.org/newshour/politics/transcript-read-trumps-full-second-inaugural-address",
+        "source": "Second inaugural address (PBS transcript)",
+        "date": "2025-01",
+        "topic": "Foreign policy",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "we have an education system that teaches our children to be ashamed of themselves",
+        "url": "https://www.pbs.org/newshour/politics/transcript-read-trumps-full-second-inaugural-address",
+        "source": "Second inaugural address (PBS transcript)",
+        "date": "2025-01",
+        "topic": "Culture",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "When a person reads a book or an article, you've gained great knowledge. That does not mean that you're violating copyright laws or have to make deals with every content provider.",
+        "url": "https://www.techpolicy.press/transcript-donald-trumps-address-at-winning-the-ai-race-event/",
+        "source": "“Winning the AI Race” remarks (Tech Policy Press transcript)",
+        "date": "2025-07",
+        "topic": "AI and copyright",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "text": "“We are right now producing more oil than Saudi Arabia and Russia combined.”",
+        "made": "2026-04",
+        "outcome": "correct",
+        "note": "PolitiFact: Mostly True. Right when counting crude plus related liquids; the US lead rests on the other liquids, not crude alone.",
+        "source": "https://politifact.com/factchecks/2026/apr/29/donald-trump/oil-united-states-russia-saudi-arabia-hormuz-iran/",
+        "checkSource": "https://politifact.com/factchecks/2026/apr/29/donald-trump/oil-united-states-russia-saudi-arabia-hormuz-iran/"
+      },
+      {
+        "text": "The AI industry needs “more energy than the entire country produces right now … In fact some people say almost double.”",
+        "made": "2026-07",
+        "outcome": "incorrect",
+        "note": "PolitiFact: Mostly False. Studies project data centers at 9% to 25% of US electricity demand between 2028 and 2050, not 100% or 200%.",
+        "source": "https://politifact.com/factchecks/2026/jul/14/donald-trump/ai-data-centers-electricty-grid/",
+        "checkSource": "https://politifact.com/factchecks/2026/jul/14/donald-trump/ai-data-centers-electricty-grid/"
+      },
+      {
+        "text": "The ongoing ballot counting in California means “they’re cheating on the election.”",
+        "made": "2026-06",
+        "outcome": "incorrect",
+        "note": "PolitiFact: Pants on Fire. The counting pace follows state law for mail ballots, which apply to all voters regardless of party.",
+        "source": "https://politifact.com/factchecks/2026/jun/08/donald-trump/california-election-la-governor-spencer-pratt/",
+        "checkSource": "https://politifact.com/factchecks/2026/jun/08/donald-trump/california-election-la-governor-spencer-pratt/"
+      },
+      {
+        "text": "Prices are “all coming down now. The food, the groceries, it’s all coming down.”",
+        "made": "2026-08",
+        "outcome": "incorrect",
+        "note": "PolitiFact: Mostly False. Overall prices were up about 4.3% and groceries 3.4% since his second term began, though some items like eggs and bread fell.",
+        "source": "https://politifact.com/factchecks/2026/aug/10/donald-trump/inflation-consumer-prices-groceries-gasoline-iran-war/",
+        "checkSource": "https://politifact.com/factchecks/2026/aug/10/donald-trump/inflation-consumer-prices-groceries-gasoline-iran-war/"
+      }
+    ]
+  },
+  "ai": null
+}

@@ -1,0 +1,143 @@
+{
+  "id": "cotra",
+  "name": "Ajeya Cotra",
+  "aliases": [
+    "Ajeya Cotra",
+    "Cotra"
+  ],
+  "hint": "AI timelines researcher (Open Philanthropy, Planned Obsolescence)",
+  "focus": "",
+  "mine": {
+    "identity": "AI forecaster; author of the “biological anchors” report",
+    "summary": "AI researcher who spent years at Open Philanthropy (now Coefficient Giving), where her 2020 \"biological anchors\" report became a standard reference for when transformative AI might arrive. She writes Planned Obsolescence about a near future in which AI does most intellectual work, and focuses on loss-of-control risk, AI companies accumulating state-like power, and the need for transparent evidence about risk. She's quantitative and hedged, publishes explicit yearly predictions, and openly scores them, including headlines like \"I underestimated AI capabilities (again).\"",
+    "rating": "somewhat-reliable",
+    "ratingReason": "Makes careful, dated forecasts and scores them herself; her checked AI calls are mixed (2 held up, 1 partly, 1 missed), usually erring toward underestimating AI progress.",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [
+      {
+        "text": "Private companies should not have the power of nation states.",
+        "url": "https://www.planned-obsolescence.org/p/could-a-company-overpower-nations",
+        "source": "Planned Obsolescence: Could a company overpower nations?",
+        "date": "2026-06",
+        "topic": "Power",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "We almost certainly won’t be able to develop an evidence base about AI risks anywhere near as robust as what we have for greenhouse gases causing climate change or tobacco causing lung cancer.",
+        "url": "https://www.planned-obsolescence.org/p/science-and-speculation",
+        "source": "Planned Obsolescence: Science and speculation",
+        "date": "2026-05",
+        "topic": "AI risk",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I underestimated AI capabilities (again)",
+        "url": "https://www.planned-obsolescence.org/p/i-underestimated-ai-capabilities",
+        "source": "Blog post title",
+        "date": "2026-03",
+        "topic": "Self-assessment",
+        "lenses": [
+          "track-record",
+          "mind-changes"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Overall, I was somewhat too bullish about benchmarks scores and much too bearish about AI revenue",
+        "url": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026",
+        "source": "Planned Obsolescence: AI predictions for 2026",
+        "date": "2026-01",
+        "topic": "Forecasting",
+        "lenses": [
+          "track-record"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I think we need to get good at predicting what language models will be able to do — in the real world, not just on benchmarks.",
+        "url": "https://www.planned-obsolescence.org/p/language-models-surprised-us",
+        "source": "Planned Obsolescence: Language models surprised us",
+        "date": "2023-08",
+        "topic": "Forecasting",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "id": "ac-1",
+        "text": "Transformative AI has roughly a 15% chance of arriving by 2036 (and a 50% chance by 2050), per her detailed compute-based \"biological anchors\" model.",
+        "made": "2020-09",
+        "resolves": "2036-12",
+        "specificity": 0.7,
+        "probability": 0.15,
+        "outcome": "open",
+        "note": "Long-run timelines estimate from her original biological-anchors report; not due to resolve yet.",
+        "source": "https://www.lesswrong.com/posts/KrJfoZzpSDpnrv9va/draft-report-on-ai-timelines"
+      },
+      {
+        "id": "ac-2",
+        "text": "Updated timelines two years later: about a 15% chance of transformative AI by 2030, median around 2040, about 60% by 2050 — notably shorter than her 2020 estimates.",
+        "made": "2022-08",
+        "resolves": "2030-12",
+        "specificity": 0.7,
+        "probability": 0.15,
+        "outcome": "open",
+        "note": "Two-year update shortening her original biological-anchors timeline; not yet due.",
+        "source": "https://www.alignmentforum.org/posts/AfH2oPHCApdKicM4m/two-year-update-on-my-personal-ai-timelines"
+      },
+      {
+        "id": "ac-3",
+        "text": "Predicted combined annualized AI revenue would roughly triple by end of 2025, from about $4.5B to about $17B.",
+        "made": "2024-12",
+        "resolves": "2025-12",
+        "specificity": 0.9,
+        "outcome": "incorrect",
+        "note": "Actual annualized AI revenue reached roughly $30.5B by Dec 2025 (about 7x, not 3x); she called this her worst miss of the batch.",
+        "source": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026"
+      },
+      {
+        "id": "ac-4",
+        "text": "On 2025 AI benchmarks: \"everything saturates except FrontierMath, which merely dectuples [10x].\"",
+        "made": "2024-12",
+        "resolves": "2025-12",
+        "specificity": 0.6,
+        "outcome": "partial",
+        "note": "FrontierMath roughly matched her 10x call, but she later said she'd overestimated saturation on most other benchmarks. Scored as half.",
+        "source": "https://x.com/ajeya_cotra/status/1867813307073409333"
+      },
+      {
+        "id": "ac-5",
+        "text": "Predicted AI would be named the top national issue by only about 1% of survey respondents by end of 2025.",
+        "made": "2024-12",
+        "resolves": "2025-12",
+        "specificity": 0.85,
+        "outcome": "correct",
+        "note": "Public salience of AI stayed near 1%, matching her forecast almost exactly.",
+        "source": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026"
+      },
+      {
+        "id": "ac-6",
+        "text": "Predicted, with 80% confidence across the batch, that AI would solve the hardest problem at the 2026 International Math Olympiad by year end.",
+        "made": "2026-01",
+        "resolves": "2026-07",
+        "specificity": 0.9,
+        "probability": 0.8,
+        "outcome": "correct",
+        "note": "Multiple AI systems reportedly scored a perfect 42/42 at the 2026 IMO, held in July, well ahead of her year-end deadline.",
+        "source": "https://www.planned-obsolescence.org/p/hurtling-through-2026"
+      }
+    ]
+  },
+  "ai": null
+}

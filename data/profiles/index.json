@@ -1,0 +1,153 @@
+{
+  "people": [
+    {
+      "id": "cotra",
+      "name": "Ajeya Cotra",
+      "aliases": [
+        "Ajeya Cotra",
+        "Cotra"
+      ],
+      "identity": "AI forecaster; author of the “biological anchors” report",
+      "rating": "somewhat-reliable",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "bores",
+      "name": "Alex Bores",
+      "aliases": [
+        "Alex Bores",
+        "Bores"
+      ],
+      "identity": "New York State Assemblymember; author of the RAISE Act",
+      "rating": "uncertain",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "masley",
+      "name": "Andy Masley",
+      "aliases": [
+        "Andy Masley",
+        "Masley"
+      ],
+      "identity": "Writer on AI, policy, and effective altruism; former physics teacher",
+      "rating": "somewhat-reliable",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "sanders",
+      "name": "Bernie Sanders",
+      "aliases": [
+        "Bernie Sanders",
+        "Bernard Sanders",
+        "Sanders"
+      ],
+      "identity": "U.S. Senator from Vermont; democratic socialist",
+      "rating": "somewhat-reliable",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "trump",
+      "name": "Donald Trump",
+      "aliases": [
+        "Donald Trump",
+        "Donald J. Trump",
+        "Trump"
+      ],
+      "identity": "45th and 47th President of the United States",
+      "rating": "highly-unreliable",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "lifland",
+      "name": "Eli Lifland",
+      "aliases": [
+        "Eli Lifland",
+        "Lifland"
+      ],
+      "identity": "Forecaster; co-author of AI 2027",
+      "rating": "somewhat-reliable",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "feifeili",
+      "name": "Fei-Fei Li",
+      "aliases": [
+        "Fei-Fei Li",
+        "Fei Fei Li",
+        "Feifei Li"
+      ],
+      "identity": "Stanford professor; creator of ImageNet; co-founder of World Labs",
+      "rating": "uncertain",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "huang",
+      "name": "Jensen Huang",
+      "aliases": [
+        "Jensen Huang",
+        "Jensen"
+      ],
+      "identity": "Co-founder and CEO of Nvidia",
+      "rating": "uncertain",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "wildeford",
+      "name": "Peter Wildeford",
+      "aliases": [
+        "Peter Wildeford",
+        "Wildeford"
+      ],
+      "identity": "Top forecaster; writes The Power Law",
+      "rating": "highly-reliable",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "pinker",
+      "name": "Steven Pinker",
+      "aliases": [
+        "Steven Pinker",
+        "Steve Pinker",
+        "Pinker"
+      ],
+      "identity": "Harvard cognitive psychologist; author of Enlightenment Now",
+      "rating": "uncertain",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "gebru",
+      "name": "Timnit Gebru",
+      "aliases": [
+        "Timnit Gebru",
+        "Gebru"
+      ],
+      "identity": "AI ethics researcher; founder of DAIR",
+      "rating": "uncertain",
+      "evaluated": true,
+      "updated": "2026-10-07"
+    },
+    {
+      "id": "macaskill",
+      "name": "Will MacAskill",
+      "aliases": [
+        "Will MacAskill",
+        "William MacAskill",
+        "MacAskill"
+      ],
+      "identity": "Philosopher; co-founder of effective altruism",
+      "rating": null,
+      "evaluated": false,
+      "updated": "2026-10-07"
+    }
+  ]
+}

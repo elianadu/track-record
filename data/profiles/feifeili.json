@@ -1,0 +1,97 @@
+{
+  "id": "feifeili",
+  "name": "Fei-Fei Li",
+  "aliases": [
+    "Fei-Fei Li",
+    "Fei Fei Li",
+    "Feifei Li"
+  ],
+  "hint": "Stanford computer science professor, co-director of Stanford HAI, co-founder of World Labs",
+  "focus": "",
+  "mine": {
+    "identity": "Stanford professor; creator of ImageNet; co-founder of World Labs",
+    "summary": "Computer scientist best known for creating ImageNet, the dataset that set off the deep-learning boom in computer vision, which earned her the nickname \"godmother of AI.\" She's a Stanford professor and co-director of its Institute for Human-Centered AI, was chief scientist of AI at Google Cloud, co-founded the diversity nonprofit AI4ALL, and now runs World Labs, a startup building \"spatial intelligence\" and world models. Her core message is that AI should be human-centered and that policy should rest on science, not science fiction. She is wary of both doom and hype, and she opposed California's SB 1047 safety bill as harmful to academia and open source.",
+    "rating": "uncertain",
+    "ratingReason": "Her big ImageNet bet paid off, but she makes few other checkable predictions.",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [
+      {
+        "text": "One thing that I think we should do is base all this on science, not science fiction.",
+        "url": "https://www.possible.fm/podcasts/feifei/",
+        "source": "Possible podcast with Reid Hoffman",
+        "date": "2025-01",
+        "topic": "AI policy",
+        "lenses": [
+          "policy",
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "There has been so much hype rhetoric on, you know, the extinction of humanity because of AI or, you know, world peace because of AI.",
+        "url": "https://www.possible.fm/podcasts/feifei/",
+        "source": "Possible podcast with Reid Hoffman",
+        "date": "2025-01",
+        "topic": "AI hype",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "AI policy must encourage innovation, set appropriate restrictions, and mitigate the implications of those restrictions.",
+        "url": "https://fortune.com/2024/08/06/godmother-of-ai-says-californias-ai-bill-will-harm-us-ecosystem-tech-politics",
+        "source": "Fortune op-ed on California's SB 1047",
+        "date": "2024-08",
+        "topic": "Regulation",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Spatial Intelligence is the scaffolding upon which our cognition is built.",
+        "url": "https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence",
+        "source": "From Words to Worlds: Spatial Intelligence is AI’s Next Frontier",
+        "date": "2025-11",
+        "topic": "Spatial intelligence",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "It’s a civilizational tool. We better put a framework around it as early as possible that put human and human benefits in the middle of, of this.",
+        "url": "https://www.possible.fm/podcasts/feifei/",
+        "source": "Possible podcast with Reid Hoffman",
+        "date": "2025-01",
+        "topic": "Human-centered AI",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "text": "A dataset of millions of labeled images (ImageNet) would unlock major advances in machines' ability to recognize objects.",
+        "made": "2009",
+        "outcome": "correct",
+        "note": "In 2012 AlexNet won the ImageNet challenge with a 15.3% top-5 error, more than 10 points ahead of the runner-up, kicking off the deep-learning revolution.",
+        "source": "https://en.wikipedia.org/wiki/ImageNet",
+        "checkSource": "https://en.wikipedia.org/wiki/ImageNet"
+      },
+      {
+        "text": "Spatial intelligence, via world models, is AI's next frontier.",
+        "made": "2025-11",
+        "outcome": "open",
+        "note": "A bet her company World Labs is built on; not yet resolvable.",
+        "source": "https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence",
+        "checkSource": "https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence"
+      }
+    ]
+  },
+  "ai": null
+}

@@ -1,0 +1,23 @@
+{
+  "id": "macaskill",
+  "name": "Will MacAskill",
+  "aliases": [
+    "Will MacAskill",
+    "William MacAskill",
+    "MacAskill"
+  ],
+  "hint": "Oxford philosopher, co-founder of effective altruism, author of What We Owe the Future",
+  "focus": "",
+  "mine": {
+    "identity": "Philosopher; co-founder of effective altruism",
+    "summary": "",
+    "rating": null,
+    "ratingReason": "",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [],
+    "claims": []
+  },
+  "ai": null
+}

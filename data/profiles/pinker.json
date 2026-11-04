@@ -1,0 +1,127 @@
+{
+  "id": "pinker",
+  "name": "Steven Pinker",
+  "aliases": [
+    "Steven Pinker",
+    "Steve Pinker",
+    "Pinker"
+  ],
+  "hint": "Harvard cognitive psychologist, author of The Better Angels of Our Nature and Enlightenment Now",
+  "focus": "",
+  "mine": {
+    "identity": "Harvard cognitive psychologist; author of Enlightenment Now",
+    "summary": "Canadian-born cognitive psychologist at Harvard and one of the best-known public intellectuals of the past three decades. His early books (The Language Instinct, How the Mind Works, The Blank Slate) argue that language and the mind are shaped by evolution. His later ones (The Better Angels of Our Nature, Enlightenment Now, Rationality) argue, with lots of charts, that violence has declined and life has broadly improved thanks to reason, science and humanism. He's a prominent campus free-speech advocate who helped found Harvard's Council on Academic Freedom, yet he also defends Harvard against the Trump administration, and he's a leading skeptic of AI-doom scenarios. He writes fluently and argues from data; critics such as Nassim Taleb dispute his reading of the war statistics behind his optimism.",
+    "rating": "uncertain",
+    "ratingReason": "His big empirical claims rest on real data but have a mixed record: war deaths surged after his \"most peaceful era\" thesis, and he now says he was wrong that neural networks couldn't reach human-level language. He openly admits the miss, and his AI-risk predictions are still open.",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [
+      {
+        "text": "News is about things that happen, not things that don’t happen.",
+        "url": "https://www.theguardian.com/commentisfree/2018/feb/17/steven-pinker-media-negative-news",
+        "source": "The Guardian: The media exaggerates negative news",
+        "date": "2018-02",
+        "topic": "Media",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Plane crashes always make the news, but car crashes, which kill far more people, almost never do.",
+        "url": "https://www.theguardian.com/commentisfree/2018/feb/17/steven-pinker-media-negative-news",
+        "source": "The Guardian: The media exaggerates negative news",
+        "date": "2018-02",
+        "topic": "Risk perception",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I think that colleges should invite speakers who have something to say, and some of them ought to be controversial because there’s a lot we don’t know about a lot of topics, and there’s more than one opinion",
+        "url": "https://www.bostonglobe.com/2025/09/25/opinion/steven-pinker-say-more-podcast/",
+        "source": "Boston Globe “Say More” podcast",
+        "date": "2025-09",
+        "topic": "Free speech",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Not every feature of the country is the business of the federal government. That’s what a democracy is.",
+        "url": "https://www.bostonglobe.com/2025/09/25/opinion/steven-pinker-say-more-podcast/",
+        "source": "Boston Globe “Say More” podcast",
+        "date": "2025-09",
+        "topic": "Harvard vs. Trump",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I stand by my claim that most of the doomer scenarios are preposterous (beginning with the AI paperclip maximiser that consumes our bodies as raw materials).",
+        "url": "https://quillette.com/2026/09/26/an-open-letter-to-scott-alexander-steven-pinker-ai-alignment-safety/",
+        "source": "Quillette: An open letter to Scott Alexander",
+        "date": "2026-09",
+        "topic": "AI risk",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "false alarms to catastrophic risks can themselves be catastrophic",
+        "url": "https://www.cnbc.com/2018/02/27/harvard-psychologist-steven-pinker-on-artificial-intelligence.html",
+        "source": "As quoted by CNBC",
+        "date": "2018-02",
+        "topic": "Doom thinking",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "The capabilities of LLMs trained on gargantuan datasets are more general than I (and almost everyone else) would have guessed at the time.",
+        "url": "https://quillette.com/2026/09/26/an-open-letter-to-scott-alexander-steven-pinker-ai-alignment-safety/",
+        "source": "Quillette: An open letter to Scott Alexander",
+        "date": "2026-09",
+        "topic": "Updating on AI",
+        "lenses": [
+          "mind-changes",
+          "track-record"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "text": "Violence has declined in both the short and long term, and the present is probably the most peaceful time in human history.",
+        "made": "2011",
+        "outcome": "partial",
+        "note": "Conflict surged after the book: Uppsala's conflict data counted 2024 as the year with the most state conflicts since 1946 and 2022 as exceptionally bloody, the deadliest since 1994. Whether this breaks his long-run trend is debated, and statistician Nassim Taleb disputes his war data.",
+        "source": "https://en.wikipedia.org/wiki/The_Better_Angels_of_Our_Nature",
+        "checkSource": "https://www.eurekalert.org/news-releases/1086779"
+      },
+      {
+        "text": "Neural networks (\"statistical aggregators\") could not in principle reach human-level intelligence, including the use of language.",
+        "made": "",
+        "outcome": "incorrect",
+        "note": "He now says so himself: \"So I was wrong about that, for sure,\" adding he'd have been right until ChatGPT. In 2023 he still argued ChatGPT lacked basic common sense.",
+        "source": "https://www.conspicuouscognition.com/p/steven-pinker-on-ai-doom-and-consciousness",
+        "checkSource": "https://www.conspicuouscognition.com/p/steven-pinker-on-ai-doom-and-consciousness"
+      },
+      {
+        "text": "Rogue AI will not exterminate humanity within a decade; most AI-doom scenarios are preposterous.",
+        "made": "2026-09",
+        "outcome": "open",
+        "note": "Not resolvable yet.",
+        "source": "https://quillette.com/2026/09/26/an-open-letter-to-scott-alexander-steven-pinker-ai-alignment-safety/",
+        "checkSource": "https://quillette.com/2026/09/26/an-open-letter-to-scott-alexander-steven-pinker-ai-alignment-safety/"
+      }
+    ]
+  },
+  "ai": null
+}

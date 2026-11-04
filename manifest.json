@@ -1,21 +1,30 @@
 {
   "manifest_version": 3,
   "name": "Track Record (prototype)",
-  "version": "0.1.0",
-  "description": "Shows hand-scored forecasting track records next to people's names as you read.",
-  "permissions": ["storage"],
+  "version": "0.2.0",
+  "description": "Highlight a name to see their reliability, tendencies, and quotes linked to their sources.",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://api.anthropic.com/*"
+  ],
   "options_page": "options.html",
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["src/styles.js", "src/axes.js", "src/content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/styles.js",
+        "src/content.js"
+      ],
       "run_at": "document_idle"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["data/scored.json"],
-      "matches": ["<all_urls>"]
     }
   ]
 }

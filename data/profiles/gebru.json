@@ -1,0 +1,87 @@
+{
+  "id": "gebru",
+  "name": "Timnit Gebru",
+  "aliases": [
+    "Timnit Gebru",
+    "Gebru"
+  ],
+  "hint": "AI ethics researcher, founder of the Distributed AI Research Institute (DAIR)",
+  "focus": "",
+  "mine": {
+    "identity": "AI ethics researcher; founder of DAIR",
+    "summary": "Computer scientist known for work on algorithmic bias, including the Gender Shades audit of face-analysis systems with Joy Buolamwini. She co-founded Black in AI and co-led Google's Ethical AI team until December 2020, when Google ended her employment after a dispute over the \"Stochastic Parrots\" paper on the risks of large language models (Google said it accepted her resignation; she says she never offered one). She now runs the Distributed AI Research Institute (DAIR). She's one of the sharpest critics of the AI industry: she argues that talk of superintelligence and existential risk is marketing that distracts from present harms and helps companies escape accountability, and she criticizes allies as well as opponents.",
+    "rating": "uncertain",
+    "ratingReason": "Her influential bias findings held up, but she makes few checkable predictions; most of her claims are arguments rather than forecasts.",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [
+      {
+        "text": "But it’s actually the people who are building it that are the existential risks to humanity.",
+        "url": "https://www.democracynow.org/2026/10/1/timnit_gebru_ai",
+        "source": "Democracy Now! interview",
+        "date": "2026-10",
+        "topic": "AI risk",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "the term “AI” itself is a very misleading term to use. It’s a marketing term.",
+        "url": "https://www.democracynow.org/2026/10/1/timnit_gebru_ai",
+        "source": "Democracy Now! interview",
+        "date": "2026-10",
+        "topic": "AI hype",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "When we describe these systems and artifacts like they have their own agency, we’re at the very same time helping the companies market themselves.",
+        "url": "https://www.democracynow.org/2026/10/1/timnit_gebru_ai",
+        "source": "Democracy Now! interview",
+        "date": "2026-10",
+        "topic": "Accountability",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Ten years ago, I was focused on changing the minds of powerful people, whereas now I’m focused on building grassroots power.",
+        "url": "https://www.democracynow.org/2026/10/1/timnit_gebru_ai",
+        "source": "Democracy Now! interview",
+        "date": "2026-10",
+        "topic": "Activism",
+        "lenses": [
+          "mind-changes"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I think that Bernie Sanders is really leading the left astray",
+        "url": "https://www.democracynow.org/2026/10/1/timnit_gebru_ai",
+        "source": "Democracy Now! interview",
+        "date": "2026-10",
+        "topic": "Politics",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "text": "Commercial gender-classification systems are far less accurate for darker-skinned women (error rates up to 34.7%) than for lighter-skinned men (at most 0.8%).",
+        "made": "2018-02",
+        "outcome": "correct",
+        "note": "A 2019 NIST study of face recognition found that the majority of algorithms show demographic differences in accuracy.",
+        "source": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+        "checkSource": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software"
+      }
+    ]
+  },
+  "ai": null
+}

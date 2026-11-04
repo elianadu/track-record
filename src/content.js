@@ -1,160 +1,106 @@
-// Track Record prototype — content script.
-// Finds tracked names on the page, puts a small mark strip after each one,
-// and opens a card with the person's scored claims when the strip is clicked.
+// Track Record — content script.
+// Highlight a name, click the little "Track record" button that appears (or use
+// the right-click menu), and a card opens with the person's profile from the
+// bundled collection: a five-step reliability rating, tendencies, changes of
+// mind, and quotes that link back to where they said them. Anyone with their
+// own API key can generate a profile for a name that isn't in the collection.
 
 (() => {
   if (window.__trackRecordLoaded) return;
   window.__trackRecordLoaded = true;
 
-  const OUTCOME_WORD = {
-    correct: "Held up",
-    incorrect: "Missed",
-    partial: "Partly held up",
-    open: "Still open",
+  const RATING = {
+    "highly-reliable": { label: "Highly reliable", step: 1 },
+    "somewhat-reliable": { label: "Somewhat reliable", step: 2 },
+    uncertain: { label: "Uncertain", step: 3 },
+    "somewhat-unreliable": { label: "Somewhat unreliable", step: 4 },
+    "highly-unreliable": { label: "Highly unreliable", step: 5 },
   };
-  const MIN_RESOLVED = 3; // below this, don't show a hit rate
-  const FIRST_MENTION_ONLY = true; // design knob: mark every mention, or just the first per person
-  const SKIP = "script,style,noscript,textarea,input,select,option,svg,code,pre,[data-rt]";
+  RATING.reliable = RATING["somewhat-reliable"]; // ids from before the rename
+  RATING.unreliable = RATING["somewhat-unreliable"];
+  const OUTCOME_WORD = { correct: "Held up", incorrect: "Missed", partial: "Partly held up", open: "Still open" };
+  const MAX_NAME_CHARS = 60;
+  const MAX_NAME_WORDS = 5;
+  const CLAIMS_SHOWN = 4; // more than this fold behind "Show N more"
 
-  let figuresById, aliasToId, matcher, scoredAt, isSample;
-  let weights = RT_DEFAULT_WEIGHTS;
-  let currentFig = null; // the figure whose card is open, so a live weight change can re-render it
-  const marked = new Set();
+  // ---------- selection → button ----------
 
-  Promise.all([
-    fetch(chrome.runtime.getURL("data/scored.json")).then((r) => r.json()),
-    new Promise((resolve) => chrome.storage.local.get({ rtWeights: RT_DEFAULT_WEIGHTS }, resolve)),
-  ])
-    .then(([data, { rtWeights }]) => {
-      weights = rtWeights;
-      init(data);
-    })
-    .catch((e) => console.warn("[Track Record] Could not load data/scored.json. Run scripts/score.py.", e));
+  let pillHost = null;
+  let pending = null; // { name, rect, context } for the current selection
 
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local" || !changes.rtWeights) return;
-    weights = changes.rtWeights.newValue;
-    if (currentFig) renderCard(currentFig); // reflect a weight change live if a card is open
+  document.addEventListener("mouseup", (e) => {
+    if (e.composedPath().some((n) => n === pillHost || n === cardHost)) return;
+    setTimeout(() => {
+      const sel = readSelection();
+      if (sel) showPill(sel);
+      else hidePill();
+    }, 0); // let the selection settle after a click
+  });
+  document.addEventListener("selectionchange", () => {
+    if (pillHost && !readSelection()) hidePill();
+  });
+  window.addEventListener("scroll", hidePill, { passive: true });
+
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (msg.type !== "rt-open-selection") return;
+    const sel = readSelection(true);
+    if (sel) openFor(sel);
   });
 
-  // ---------- setup ----------
+  // Returns the selection if it plausibly names a person. From the context
+  // menu we trust the user and only cap the length.
+  function readSelection(lenient = false) {
+    const s = window.getSelection();
+    if (!s || s.isCollapsed || !s.rangeCount) return null;
+    const name = s.toString().replace(/\s+/g, " ").trim().replace(/^[^\p{L}]+|[^\p{L}.]+$/gu, "").replace(/['’]s$/, "");
+    if (!name || name.length > MAX_NAME_CHARS) return null;
+    const words = name.split(" ");
+    if (!lenient && (words.length > MAX_NAME_WORDS || !/^\p{Lu}/u.test(name) || !/^[\p{L}\s.'’-]+$/u.test(name)))
+      return null;
+    const range = s.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    if (!rect.width && !rect.height) return null;
+    return { name, rect, context: pageContext(range) };
+  }
 
-  function init(data) {
-    scoredAt = data.scoredAt;
-    isSample = data.sample;
-    figuresById = new Map(data.figures.map((f) => [f.id, f]));
-    aliasToId = new Map();
-    for (const f of data.figures) {
-      for (const a of new Set([f.name, ...(f.aliases || [])])) aliasToId.set(a.toLowerCase(), f.id);
+  // The paragraph around the name, so Claude can tell which "John Smith" this is.
+  function pageContext(range) {
+    let el = range.commonAncestorContainer;
+    if (el.nodeType !== 1) el = el.parentElement;
+    const block = el?.closest("p,li,blockquote,article,section,div,td") || el;
+    const text = (block?.innerText || "").replace(/\s+/g, " ").trim();
+    return { title: document.title, url: location.href, snippet: text.slice(0, 700) };
+  }
+
+  function showPill(sel) {
+    pending = sel;
+    if (!pillHost) {
+      pillHost = document.createElement("div");
+      pillHost.dataset.rt = "pill";
+      pillHost.style.cssText = "position: absolute; z-index: 2147483647;";
+      const root = pillHost.attachShadow({ mode: "open" });
+      root.innerHTML = `<style>${RT_STYLES.pill}</style><button class="pill" type="button">Track record</button>`;
+      root.querySelector("button").addEventListener("mousedown", (e) => e.preventDefault()); // keep the selection
+      root.querySelector("button").addEventListener("click", () => pending && openFor(pending));
     }
-    // Longest alias first so "Devon Achterberg" wins over "Achterberg".
-    const alts = [...aliasToId.keys()].sort((a, b) => b.length - a.length).map(escapeRe);
-    matcher = new RegExp(`(?<![\\w-])(${alts.join("|")})(?![\\w-])`, "gi");
-
-    scan(document.body);
-    observe();
+    document.documentElement.append(pillHost);
+    const left = Math.min(sel.rect.right + 6, window.innerWidth - 120);
+    const top = sel.rect.top > 40 ? sel.rect.top - 34 : sel.rect.bottom + 6;
+    pillHost.style.left = `${left + window.scrollX}px`;
+    pillHost.style.top = `${top + window.scrollY}px`;
   }
 
-  // ---------- finding names ----------
-
-  function scan(root) {
-    if (!root || (root.nodeType === 1 && root.closest(SKIP))) return;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        const parent = node.parentElement;
-        if (!parent || parent.isContentEditable || parent.closest(SKIP)) return NodeFilter.FILTER_REJECT;
-        matcher.lastIndex = 0;
-        return matcher.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-      },
-    });
-    const hits = [];
-    while (walker.nextNode()) hits.push(walker.currentNode);
-    hits.forEach(wrapTextNode);
+  function hidePill() {
+    pillHost?.remove();
+    pending = null;
   }
 
-  function wrapTextNode(node) {
-    const text = node.nodeValue;
-    const frag = document.createDocumentFragment();
-    let last = 0;
-    let m;
-    matcher.lastIndex = 0;
-    while ((m = matcher.exec(text))) {
-      const fig = figuresById.get(aliasToId.get(m[0].toLowerCase()));
-      if (FIRST_MENTION_ONLY && marked.has(fig.id)) continue;
-      marked.add(fig.id);
-      frag.append(text.slice(last, m.index), makeMention(m[0], fig));
-      last = m.index + m[0].length;
-    }
-    frag.append(text.slice(last));
-    if (last > 0) node.replaceWith(frag);
-  }
-
-  // Keep up with pages that load content after the first paint.
-  function observe() {
-    const pending = new Set();
-    let timer = null;
-    const obs = new MutationObserver((records) => {
-      for (const r of records) {
-        for (const n of r.addedNodes) {
-          if (n.nodeType === 1 && !n.closest("[data-rt]")) pending.add(n);
-          else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest("[data-rt]")) pending.add(n.parentElement);
-        }
-      }
-      if (pending.size && !timer) {
-        timer = setTimeout(() => {
-          obs.disconnect();
-          for (const n of pending) if (n.isConnected) scan(n);
-          pending.clear();
-          timer = null;
-          obs.observe(document.body, { childList: true, subtree: true });
-        }, 300);
-      }
-    });
-    obs.observe(document.body, { childList: true, subtree: true });
-  }
-
-  // ---------- name trigger ----------
-
-  function makeMention(label, fig) {
-    const wrap = document.createElement("span");
-    wrap.dataset.rt = fig.id;
-
-    const name = document.createElement("span");
-    name.textContent = label;
-    name.style.cssText =
-      "text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px;";
-
-    const host = document.createElement("span");
-    host.style.cssText =
-      "display: inline-flex; align-items: center; height: 1em; margin-left: 0.15em; vertical-align: middle;";
-    const root = host.attachShadow({ mode: "open" });
-
-    const style = document.createElement("style");
-    style.textContent = RT_STYLES.dot;
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "dot";
-    btn.title = `${fig.name}: ${summary(fig)}`;
-    btn.setAttribute("aria-label", `Track record for ${fig.name}. ${summary(fig)}.`);
-    btn.setAttribute("aria-haspopup", "dialog");
-    btn.setAttribute("aria-expanded", "false");
-    btn.addEventListener("click", (e) => {
-      e.preventDefault(); // the dot can sit inside a link
-      e.stopPropagation();
-      toggleCard(fig, btn);
-    });
-
-    root.append(style, btn);
-    wrap.append(name, host);
-    return wrap;
-  }
-
-  // ---------- card ----------
+  // ---------- card shell ----------
 
   let cardHost = null;
   let cardRoot = null;
-  let openTrigger = null;
+  let port = null;
+  let current = null; // { name, rect, context }
 
   function ensureCard() {
     if (cardHost) return;
@@ -162,231 +108,372 @@
     cardHost.dataset.rt = "card";
     cardHost.style.cssText = "position: absolute; top: 0; left: 0; z-index: 2147483647;";
     cardRoot = cardHost.attachShadow({ mode: "open" });
-    document.documentElement.append(cardHost);
-
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && openTrigger) closeCard(true);
+      if (e.key === "Escape" && current) closeCard();
     });
-    document.addEventListener("click", (e) => {
-      if (openTrigger && !e.composedPath().includes(cardHost)) closeCard(false);
+    document.addEventListener("mousedown", (e) => {
+      if (current && !e.composedPath().includes(cardHost)) closeCard();
     });
-    window.addEventListener("resize", () => openTrigger && closeCard(false));
   }
 
-  function toggleCard(fig, trigger) {
-    if (openTrigger === trigger) return closeCard(true);
-    if (openTrigger) closeCard(false);
+  function openFor(sel) {
+    hidePill();
     ensureCard();
-    renderCard(fig);
-    position(trigger);
-    openTrigger = trigger;
-    trigger.setAttribute("aria-expanded", "true");
+    document.documentElement.append(cardHost);
+    current = sel;
+    render(shell(esc(sel.name), "", loadingHtml(`Looking up ${sel.name}…`)));
+    position(sel.rect);
     cardRoot.querySelector(".card").focus({ preventScroll: true });
+    send("lookup");
   }
 
-  function closeCard(returnFocus) {
-    if (!openTrigger) return;
-    const t = openTrigger;
-    openTrigger = null;
-    currentFig = null;
-    t.setAttribute("aria-expanded", "false");
-    cardRoot.replaceChildren();
-    if (returnFocus) t.focus();
+  // depth: "quick" (one sentence and a few quotes, ~20 seconds) or "deep"
+  // (full profile with checked claims, 1-2 minutes).
+  function generate(depth) {
+    const what = depth === "quick" ? "Getting a quick take…" : "Searching their public writing (1–2 minutes)…";
+    render(shell(esc(current.name), "", loadingHtml(what)));
+    send("generate", depth);
   }
 
-  function renderCard(fig) {
-    currentFig = fig;
-    const s = fig.score;
-    const resolved = fig.claims
-      .filter((c) => c.outcome !== "open")
-      .sort((a, b) => b.resolves.localeCompare(a.resolves));
-    const open = fig.claims
-      .filter((c) => c.outcome === "open")
-      .sort((a, b) => a.resolves.localeCompare(b.resolves));
+  function send(action, depth) {
+    port?.disconnect();
+    port = chrome.runtime.connect({ name: "rt-lookup" });
+    const thisPort = port;
+    const sel = current;
+    port.onMessage.addListener((msg) => {
+      if (thisPort !== port || current !== sel) return; // a newer lookup took over
+      if (msg.type === "progress") {
+        const p = cardRoot.querySelector(".status p");
+        if (p) p.textContent = msg.stage;
+      } else if (msg.type === "done") {
+        current.result = msg.result;
+        chrome.storage.local.get({ rtLenses: null }, ({ rtLenses }) => renderResult(msg.result, rtLenses));
+      } else if (msg.type === "error") {
+        renderError(msg.message, msg.code);
+      }
+    });
+    port.postMessage({ action, depth, name: sel.name, context: sel.context });
+  }
 
-    const composite = s.resolved >= MIN_RESOLVED ? rtComposite(s.axes, weights) : null;
+  const loadingHtml = (text) =>
+    `<div class="status" role="status"><span class="spinner"></span><p>${esc(text)}</p></div>`;
 
-    let headline;
-    let sub = "";
-    let comparison = "";
-    if (s.resolved < MIN_RESOLVED) {
-      headline =
-        s.resolved === 0
-          ? "None of these claims have resolved yet"
-          : `Too early to judge: ${s.resolved} of ${fig.claims.length} claims ${s.resolved === 1 ? "has" : "have"} resolved`;
-      sub = `A reliability score needs at least ${MIN_RESOLVED} resolved claims.`;
-    } else if (composite !== null) {
-      headline = `Reliability: ${Math.round(composite * 100)} / 100`;
-      sub = `Weighted across the axes below, from ${s.resolved} resolved claims.`;
-      comparison = comparisonLine(fig.id, composite);
-    } else {
-      headline = "No axes are configured with any weight";
-      sub = "Give at least one axis below some weight to see a score.";
-    }
+  function closeCard() {
+    current = null;
+    port?.disconnect();
+    port = null;
+    cardRoot?.replaceChildren();
+    cardHost?.remove();
+  }
 
-    const legend = [
-      ["correct", "Held up", s.held],
-      ["partial", "Partly", s.partly],
-      ["incorrect", "Missed", s.missed],
-      ["open", "Still open", s.open],
-    ]
-      .filter(([, , n]) => n > 0)
-      .map(([o, label, n]) => `<li><span class="m ${o}"></span>${n} ${label.toLowerCase()}</li>`)
-      .join("");
-
-    cardRoot.innerHTML = `
+  function shell(title, subtitle, body, footer = "") {
+    return `
       <style>${RT_STYLES.card}</style>
-      <div class="card" role="dialog" aria-label="Track record for ${esc(fig.name)}" tabindex="-1">
+      <div class="card" role="dialog" aria-label="Track record for ${title}" tabindex="-1">
         <header>
           <div>
-            <h2>${esc(fig.name)}</h2>
-            ${fig.role ? `<p class="role">${esc(fig.role)}</p>` : ""}
+            <h2>${title}</h2>
+            ${subtitle ? `<p class="role">${subtitle}</p>` : ""}
           </div>
-          <button class="close" type="button" aria-label="Close">&times;</button>
+          <div class="hbtns">
+            <button class="icon help" type="button" data-act="methodology" data-tip="View methodology" aria-label="View methodology">?</button>
+            <button class="icon close" type="button" aria-label="Close">&times;</button>
+          </div>
         </header>
-        <div class="record">
-          <div class="strip" aria-hidden="true">
-            ${fig.claims.map((c) => `<span class="m ${c.outcome}" data-claim="${esc(c.id)}"></span>`).join("")}
-          </div>
-          <p class="headline">${esc(headline)}</p>
-          ${sub ? `<p class="sub">${esc(sub)}</p>` : ""}
-          ${comparison ? `<p class="sub compare">${esc(comparison)}</p>` : ""}
-          <ul class="legend" aria-hidden="true">${legend}</ul>
-        </div>
-        ${axesBreakdown(s.axes)}
-        ${resolved.length ? `<h3>Resolved</h3><ol>${resolved.map(claimItem).join("")}</ol>` : ""}
-        ${open.length ? `<h3>Still open</h3><ol>${open.map(claimItem).join("")}</ol>` : ""}
-        <footer>
-          ${isSample ? "Sample data for the prototype. " : ""}Scored by hand on ${esc(fmtDay(scoredAt))}.
-          <button class="weights-link" type="button">Adjust weights</button>
-        </footer>
+        ${body}
+        ${footer}
       </div>`;
+  }
 
-    cardRoot.querySelector(".close").addEventListener("click", () => closeCard(true));
-    cardRoot.querySelector(".weights-link").addEventListener("click", () => chrome.runtime.openOptionsPage());
+  function render(html) {
+    cardRoot.innerHTML = html;
+    cardRoot.querySelector(".close").addEventListener("click", closeCard);
+    wireActions();
+  }
 
-    // Hovering a claim lifts its mark in the strip, so the strip teaches itself.
-    for (const li of cardRoot.querySelectorAll("li.claim")) {
-      const markEl = cardRoot.querySelector(`.strip .m[data-claim="${CSS.escape(li.dataset.claim)}"]`);
-      li.addEventListener("mouseenter", () => markEl && markEl.classList.add("lit"));
-      li.addEventListener("mouseleave", () => markEl && markEl.classList.remove("lit"));
+  function renderError(message, code) {
+    const action =
+      code === "no-key"
+        ? `<button class="link" data-act="options" type="button">Open options</button>`
+        : `<div class="gen">${generateButtons()}</div>`;
+    render(shell(esc(current.name), "", `<div class="status error" role="alert"><p>${esc(message)}</p>${action}</div>`));
+  }
+
+  const generateButtons = (primary = true) => `
+    <button class="${primary ? "primary" : "link"}" data-act="generate-quick" type="button">Quick take <span class="dim">~20 sec</span></button>
+    <button class="${primary ? "secondary" : "link"}" data-act="generate-deep" type="button">Deep dive <span class="dim">1–2 min</span></button>`;
+
+  // ---------- profile ----------
+
+  // r: { name, ai, mine, source: "collection" | "generated" | "none", hasKey }
+  // lenses: the reader's focus (from options); quotes matching it come first.
+  // The card reads top to bottom: who they are, in their words, the specific
+  // claims that were checked, and finally the overall rating.
+  function renderResult(r, lenses) {
+    const ai = r.ai;
+    const mine = r.mine || {};
+    const found = !!ai?.found;
+    // A profile the reader generated themselves wins; otherwise the curator's
+    // hand-written summary and rating take precedence over the AI's.
+    const own = r.source === "generated";
+    const summary = (own ? found && ai.summary : mine.summary || (found && ai.summary)) || "";
+    const rating = own ? found && ai.rating : mine.rating || (found && ai.rating);
+    const ratingReason = own ? found && ai.ratingReason : mine.rating ? mine.ratingReason : found && ai.ratingReason;
+
+    // Hand-picked quotes come before the AI's, and both are numbered together.
+    const quotes = [
+      ...(mine.quotes || []).map((q, i) => ({ ...q, id: `m${i + 1}`, mine: true, verified: true })),
+      ...(found ? ai.quotes : []),
+    ];
+    if (lenses?.length) {
+      const hits = (q) => (q.lenses || []).filter((l) => lenses.includes(l)).length;
+      quotes.sort((a, b) => (hits(b) > 0) - (hits(a) > 0)); // stable: keeps order within each group
     }
-  }
+    const claimList = [...(mine.claims || []), ...((found && ai.claims) || [])];
+    const hasContent = summary || quotes.length || claimList.length;
 
-  // Compares one figure's composite score against everyone else currently
-  // tracked (with a score of their own), using the same live weights.
-  function comparisonLine(figId, composite) {
-    const others = [];
-    for (const f of figuresById.values()) {
-      if (f.id === figId || f.score.resolved < MIN_RESOLVED) continue;
-      const c = rtComposite(f.score.axes, weights);
-      if (c != null) others.push(c);
+    const qIndex = new Map(quotes.map((q, i) => [q.id, i + 1]));
+    const refs = (ids) =>
+      `<span class="refs">${(ids || [])
+        .filter((id) => qIndex.has(id))
+        .map((id) => `<button class="ref" type="button" data-q="${esc(id)}" aria-label="Quote ${qIndex.get(id)}">${qIndex.get(id)}</button>`)
+        .join("")}</span>`;
+
+    let top = "";
+    if (summary || mine.note) top += `<div class="who">${summary ? `<p class="summary">${esc(summary)}</p>` : ""}${noteHtml(mine)}</div>`;
+    const traits = (found && ai.traits) || [];
+    if (traits.length) {
+      top += `<ul class="tags">${traits
+        .map(
+          (t) =>
+            `<li><span class="tag ${t.tone === "strength" || t.tone === "caution" ? t.tone : ""}" title="${esc(t.detail)}">${esc(t.label)}</span>${refs(t.quotes)}</li>`,
+        )
+        .join("")}</ul>`;
     }
-    if (!others.length) return "";
+    if (!hasContent) {
+      const why = ai
+        ? "Couldn't find enough public writing by a public figure with this name to say anything fair."
+        : r.source === "collection"
+          ? `${r.name} is on the list but hasn't been evaluated yet.`
+          : `${r.name} isn't in the collection yet.`;
+      top += `
+        <div class="status"><div>
+          <p>${esc(why)}</p>
+          <p class="hint">Research them now with your own Anthropic API key.</p>
+          <div class="gen">${generateButtons()}</div>
+        </div></div>`;
+    }
 
-    const avg = others.reduce((a, b) => a + b, 0) / others.length;
-    const diff = Math.round(composite * 100) - Math.round(avg * 100);
-    const all = [...others, composite].sort((a, b) => b - a);
-    const rank = all.indexOf(composite) + 1;
-    const sign = diff > 0 ? "+" : "";
-    const noun = others.length === 1 ? "person" : "people";
+    const quotesHtml = quotes.length
+      ? `<h3>In their words</h3><ol class="quotes">${quotes
+          .map((q, i) => {
+            const meta = [q.topic, q.source || host(q.url), fmtDate(q.date)].filter(Boolean).map(esc);
+            if (!q.verified)
+              meta.push(`<span class="unverified" title="The source page was found, but these exact words couldn't be matched in it.">not matched word-for-word</span>`);
+            return `
+          <li data-q="${esc(q.id)}">
+            <span class="qn">${i + 1}</span>
+            <div>
+              <a class="quote" href="${esc(quoteLink(q))}" target="_blank" rel="noopener noreferrer">“${esc(q.text)}”</a>
+              <p class="qmeta">${meta.join(" · ")}</p>
+              ${q.note ? `<p class="qmeta">${esc(q.note)}</p>` : ""}
+            </div>
+          </li>`;
+          })
+          .join("")}</ol>`
+      : "";
 
-    return `${sign}${diff} vs. the average of the other ${others.length} tracked ${noun} `
-      + `(${Math.round(avg * 100)}/100) — ranks ${ordinal(rank)} of ${all.length} tracked. `
-      + `Small group, so treat this as a rough guide, not a percentile.`;
-  }
-
-  function ordinal(n) {
-    const suffixes = ["th", "st", "nd", "rd"];
-    const v = n % 100;
-    return `${n}${suffixes[(v - 20) % 10] || suffixes[v] || suffixes[0]}`;
-  }
-
-  // Renormalizes weights over the axes that actually have a value here, so the
-  // displayed contributions always add up to the headline composite score.
-  function axesBreakdown(axesValues) {
-    const available = RT_AXES.filter((a) => axesValues[a.id] != null);
-    const totalWeight = available.reduce((sum, a) => sum + (weights[a.id] ?? 0), 0);
-
-    const rows = RT_AXES.map((a) => {
-      const v = axesValues[a.id];
-      if (v == null) {
-        return `<li class="axis excluded"><span class="axis-name">${esc(a.label)}</span><span class="axis-val">not enough data</span></li>`;
-      }
-      const w = weights[a.id] ?? 0;
-      const usedPct = totalWeight > 0 ? w / totalWeight : 0;
+    const claimItem = (c) => {
+      const links = [
+        safeUrl(c.source)
+          ? `<a href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">${c.checkSource && c.checkSource !== c.source ? "Claim" : "Source"}</a>`
+          : "",
+        safeUrl(c.checkSource) && c.checkSource !== c.source
+          ? `<a href="${esc(c.checkSource)}" target="_blank" rel="noopener noreferrer">Evidence</a>`
+          : "",
+      ].filter(Boolean);
       return `
-        <li class="axis">
-          <span class="axis-name">${esc(a.label)}</span>
-          <span class="axis-val">${pct(v)}</span>
-          <span class="axis-bar" aria-hidden="true"><span style="width:${Math.round(usedPct * 100)}%"></span></span>
-          <span class="axis-weight">${Math.round(usedPct * 100)}% of score</span>
-        </li>`;
-    }).join("");
+          <li>
+            <span class="bar ${esc(c.outcome)}" aria-hidden="true"></span>
+            <div>
+              <p>${esc(c.text)}</p>
+              <p class="cmeta"><span class="outcome ${esc(c.outcome)}">${OUTCOME_WORD[c.outcome] || ""}.</span> ${esc(c.note || "")}</p>
+              <p class="cmeta">${[c.made ? `Said ${esc(fmtDate(c.made))}` : "", ...links].filter(Boolean).join(" · ")}</p>
+            </div>
+          </li>`;
+    };
+    // Resolved claims first (they say the most), newest first within each
+    // group; long track records show the first few and fold the rest.
+    const sortedClaims = claimList
+      .slice()
+      .sort((a, b) => (a.outcome === "open") - (b.outcome === "open") || String(b.made).localeCompare(String(a.made)));
+    const shown = sortedClaims.slice(0, CLAIMS_SHOWN);
+    const folded = sortedClaims.slice(CLAIMS_SHOWN);
+    const claims = sortedClaims.length
+      ? `<h3>Claims checked</h3><ul class="items claims">${shown.map(claimItem).join("")}</ul>${
+          folded.length
+            ? `<details class="more"><summary>Show ${folded.length} more</summary><ul class="items claims">${folded.map(claimItem).join("")}</ul></details>`
+            : ""
+        }`
+      : "";
 
-    return `
-      <div class="axes-block">
-        <h3>Why this score</h3>
-        <ul class="axes">${rows}</ul>
-      </div>`;
-  }
+    const rt = rating ? RATING[rating] || RATING.uncertain : null;
+    const verdict = rt
+      ? `
+        <div class="verdict-bar">
+          <span class="rtag r${rt.step}"><span class="dot" aria-hidden="true"></span>${rt.label}</span>
+          ${ratingReason ? `<p class="reason">${esc(ratingReason)}</p>` : ""}
+        </div>`
+      : "";
 
-  function claimItem(c) {
-    const when =
-      c.outcome === "open"
-        ? `Said ${fmtMonth(c.made)}, resolves ${fmtMonth(c.resolves)}`
-        : `Said ${fmtMonth(c.made)}, resolved ${fmtMonth(c.resolves)}`;
-    const prob = typeof c.probability === "number" ? `, gave it ${pct(c.probability)}` : "";
-    const src = c.source ? `. <a href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">Source</a>` : "";
-    return `
-      <li class="claim" data-claim="${esc(c.id)}">
-        <span class="m ${c.outcome}" aria-hidden="true"></span>
-        <div>
-          <p class="quote">${esc(c.text)}</p>
-          <p class="meta"><span class="verdict ${c.outcome}">${OUTCOME_WORD[c.outcome]}.</span> ${esc(when + prob)}${src}</p>
-          ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
-        </div>
-      </li>`;
-  }
+    render(
+      shell(
+        esc((found && ai.name) || r.name),
+        esc((own ? found && ai.identity : mine.identity || (found && ai.identity)) || ""),
+        `${top}${quotesHtml}${claims}${verdict}`,
+        hasContent || ai ? footerHtml(r) : "",
+      ),
+    );
 
-  function position(trigger) {
-    const card = cardRoot.querySelector(".card");
-    const r = trigger.getBoundingClientRect();
-    const w = card.offsetWidth;
-    const h = card.offsetHeight;
-    const gap = 8;
-
-    let left = Math.min(Math.max(r.left - 12, 8), window.innerWidth - w - 8);
-    let top = r.bottom + gap;
-    if (top + h > window.innerHeight - 8) {
-      // Flip above if it fits there; otherwise keep the whole card on screen.
-      top = r.top - gap - h > 8 ? r.top - gap - h : Math.max(8, window.innerHeight - h - 8);
+    // Clicking a reference number scrolls to and highlights its quote.
+    for (const b of cardRoot.querySelectorAll(".ref")) {
+      b.addEventListener("click", () => {
+        const li = cardRoot.querySelector(`ol.quotes li[data-q="${CSS.escape(b.dataset.q)}"]`);
+        if (!li) return;
+        li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        li.classList.add("flash");
+        setTimeout(() => li.classList.remove("flash"), 1200);
+        li.querySelector("a")?.focus({ preventScroll: true });
+      });
     }
+  }
 
+  function noteHtml(mine) {
+    if (!mine.note) return "";
+    const src = safeUrl(mine.noteSource)
+      ? ` <a href="${esc(mine.noteSource)}" target="_blank" rel="noopener noreferrer">Source</a>`
+      : "";
+    return `<p class="note">${esc(mine.note)}${src}</p>`;
+  }
+
+  function footerHtml(r) {
+    const ai = r.ai;
+    let origin;
+    if (r.source === "generated") origin = `${ai.depth === "quick" ? "Quick take" : "Deep dive"} generated with your API key`;
+    else if (ai) origin = "From the Track Record collection, with an AI profile by Claude";
+    else origin = "Hand-curated by the Track Record editor";
+    // Last updated: the later of the curator's edits and the AI profile.
+    const stamp = r.source === "generated" ? ai?.collectedAt : [r.mine?.updatedAt, ai?.collectedAt?.slice(0, 10)].filter(Boolean).sort().pop();
+    const when = stamp
+      ? `, updated ${new Date(stamp.length === 10 ? stamp + "T12:00:00" : stamp).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`
+      : "";
+    const dropped = ai?.dropped > 0 ? ` ${ai.dropped} item${ai.dropped === 1 ? "" : "s"} removed for lack of a real source.` : "";
+    return `
+      <footer>
+        <p class="origin">${esc(origin + when)}.${dropped} Can be wrong.</p>
+        <div class="factions">
+          <button class="link" data-act="report" type="button">Report an error</button>
+          <span class="regen">${r.source === "generated" || ai ? "Regenerate" : "Add AI profile"}: ${generateButtons(false)}</span>
+        </div>
+        <form class="report" hidden>
+          <label for="rt-report">How does this assessment fall short?</label>
+          <textarea id="rt-report" rows="4" placeholder="e.g. this quote is out of context; this claim actually held up; the summary leaves out…" required></textarea>
+          <div class="report-actions">
+            <button class="primary" type="submit">Send report</button>
+            <button class="link" data-act="report-cancel" type="button">Cancel</button>
+          </div>
+        </form>
+        <p class="report-done" role="status" hidden>Thanks. Your report is saved, and you can review it on the options page.</p>
+      </footer>`;
+  }
+
+  function wireActions() {
+    for (const b of cardRoot.querySelectorAll("[data-act]")) {
+      b.addEventListener("click", () => {
+        const act = b.dataset.act;
+        if (act === "options") chrome.runtime.sendMessage({ type: "rt-open-options" });
+        else if (act === "methodology") chrome.runtime.sendMessage({ type: "rt-open-methodology" });
+        else if (act === "generate-quick") generate("quick");
+        else if (act === "generate-deep") generate("deep");
+        else if (act === "report") toggleReport(true);
+        else if (act === "report-cancel") toggleReport(false);
+      });
+    }
+    const form = cardRoot.querySelector("form.report");
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = form.querySelector("textarea").value.trim();
+      if (!text) return;
+      const r = current?.result || {};
+      chrome.runtime.sendMessage({
+        type: "rt-report",
+        report: {
+          name: r.name || current?.name,
+          source: r.source,
+          rating: r.mine?.rating || r.ai?.rating || null,
+          text,
+          page: location.href,
+          at: new Date().toISOString(),
+        },
+      });
+      form.hidden = true;
+      cardRoot.querySelector(".report-done").hidden = false;
+    });
+  }
+
+  function toggleReport(open) {
+    const form = cardRoot.querySelector("form.report");
+    if (!form) return;
+    form.hidden = !open;
+    cardRoot.querySelector(".report-done").hidden = true;
+    if (open) {
+      form.querySelector("textarea").focus();
+      form.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  // Links straight to the quoted words on the page (Chrome text fragments)
+  // when the quote was verified; otherwise just to the page.
+  function quoteLink(q) {
+    if (!safeUrl(q.url)) return "#";
+    if (!q.verified) return q.url;
+    const first = q.text.split("…")[0].trim().split(/\s+/).slice(0, 10).join(" ");
+    if (!first) return q.url;
+    const frag = encodeURIComponent(first).replace(/-/g, "%2D");
+    return q.url + (q.url.includes("#") ? ":~:text=" : "#:~:text=") + frag;
+  }
+
+  function position(rect) {
+    const card = cardRoot.querySelector(".card");
+    const w = card.offsetWidth;
+    const h = card.offsetHeight || 200;
+    const gap = 8;
+    const left = Math.min(Math.max(rect.left - 12, 8), window.innerWidth - w - 8);
+    let top = rect.bottom + gap;
+    if (top + Math.max(h, 360) > window.innerHeight - 8) {
+      // The card grows once loaded, so flip above when there's more room there.
+      top = rect.top > window.innerHeight / 2 ? Math.max(8, rect.top - gap - Math.min(h, 620)) : top;
+    }
     cardHost.style.left = `${left + window.scrollX}px`;
     cardHost.style.top = `${top + window.scrollY}px`;
   }
 
   // ---------- helpers ----------
 
-  function summary(fig) {
-    const s = fig.score;
-    if (s.resolved < MIN_RESOLVED) return `${s.resolved} resolved, ${s.open} still open, too early to judge`;
-    const composite = rtComposite(s.axes, weights);
-    return composite !== null ? `reliability ${Math.round(composite * 100)} of 100` : `${s.resolved} resolved claims, no axes weighted`;
-  }
-
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function fmtMonth(ym) {
+  function fmtDate(ym) {
+    if (!ym) return "";
     const [y, m] = String(ym).split("-");
-    return m ? `${MONTHS[+m - 1]} ${y}` : y;
+    return m && MONTHS[+m - 1] ? `${MONTHS[+m - 1]} ${y}` : y;
   }
-  function fmtDay(iso) {
-    const [y, m, d] = String(iso).split("-");
-    return d ? `${MONTHS[+m - 1]} ${+d}, ${y}` : iso;
+  function host(u) {
+    try {
+      return new URL(u).hostname.replace(/^www\./, "");
+    } catch {
+      return "";
+    }
   }
-  const pct = (x) => `${Math.round(x * 100)}%`;
+  const safeUrl = (u) => /^https?:\/\//i.test(u || "");
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 })();

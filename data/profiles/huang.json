@@ -1,0 +1,93 @@
+{
+  "id": "huang",
+  "name": "Jensen Huang",
+  "aliases": [
+    "Jensen Huang",
+    "Jensen"
+  ],
+  "hint": "Co-founder and CEO of Nvidia",
+  "focus": "",
+  "mine": {
+    "identity": "Co-founder and CEO of Nvidia",
+    "summary": "Co-founded Nvidia in 1993 at age 30 (famously at a Denny's) and has run it ever since, steering it from near-bankruptcy and gaming graphics chips to supplying the hardware behind almost all AI training. Nvidia became the first company worth over $5 trillion in October 2025, and he's among the world's wealthiest people. His public persona mixes salesmanship for AI (\"everyone is a programmer\") with a management philosophy built on hardship and low expectations. His specific predictions are bold and timeline-heavy, and he'll publicly admit when he got one wrong.",
+    "rating": "uncertain",
+    "ratingReason": "His checkable predictions are mostly still open, and he walked back his best-known one (on quantum computing).",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [
+      {
+        "text": "One of my great advantages is that I have very low expectations",
+        "url": "https://www.cnbc.com/2024/03/15/nvidia-ceo-huang-at-stanford-pain-and-suffering-breeds-success.html",
+        "source": "Stanford SIEPR talk, as reported by CNBC",
+        "date": "2024-03",
+        "topic": "Character",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "To this day I use the phrase 'pain and suffering' inside our company with great glee",
+        "url": "https://www.cnbc.com/2024/03/15/nvidia-ceo-huang-at-stanford-pain-and-suffering-breeds-success.html",
+        "source": "Stanford SIEPR talk, as reported by CNBC",
+        "date": "2024-03",
+        "topic": "Leadership",
+        "lenses": [],
+        "note": ""
+      },
+      {
+        "text": "We have closed the digital divide. Everyone is a programmer. Now, you just have to say something to the computer.",
+        "url": "https://www.cnbc.com/2023/05/30/everyone-is-a-programmer-with-generative-ai-nvidia-ceo-.html",
+        "source": "Computex 2023 keynote, as reported by CNBC",
+        "date": "2023-05",
+        "topic": "AI",
+        "lenses": [
+          "track-record"
+        ],
+        "note": ""
+      },
+      {
+        "text": "The AI shouldn’t just answer; it should do research first to determine which of the answers are the best.",
+        "url": "https://techcrunch.com/2024/03/19/agi-and-hallucinations/",
+        "source": "GTC 2024 Q&A, as reported by TechCrunch",
+        "date": "2024-03",
+        "topic": "AI reliability",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "This is the first event in history where a company CEO invites all of the guests to explain why he was wrong",
+        "url": "https://www.cnbc.com/2025/03/20/nvidia-ceo-huang-says-was-wrong-about-timeline-for-quantum-computing.html",
+        "source": "Nvidia Quantum Day, as reported by CNBC",
+        "date": "2025-03",
+        "topic": "Admitting mistakes",
+        "lenses": [
+          "mind-changes"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "text": "Useful quantum computers are 15 to 30 years away, with 20 years a timeframe many would believe.",
+        "made": "2025-01",
+        "outcome": "open",
+        "note": "The remark sank quantum stocks; two months later he walked it back at Nvidia's Quantum Day, saying it came out wrong.",
+        "source": "https://www.cnbc.com/2025/03/20/nvidia-ceo-huang-says-was-wrong-about-timeline-for-quantum-computing.html",
+        "checkSource": "https://www.cnbc.com/2025/03/20/nvidia-ceo-huang-says-was-wrong-about-timeline-for-quantum-computing.html"
+      },
+      {
+        "text": "If AGI means doing well on a set of tests (bar exams, logic tests, pre-med exams), AI will get there within 5 years.",
+        "made": "2024-03",
+        "outcome": "open",
+        "note": "Due by March 2029.",
+        "source": "https://techcrunch.com/2024/03/19/agi-and-hallucinations/",
+        "checkSource": "https://techcrunch.com/2024/03/19/agi-and-hallucinations/"
+      }
+    ]
+  },
+  "ai": null
+}

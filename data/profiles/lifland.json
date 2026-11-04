@@ -1,0 +1,351 @@
+{
+  "id": "lifland",
+  "name": "Eli Lifland",
+  "aliases": [
+    "Eli Lifland",
+    "Lifland"
+  ],
+  "hint": "Superforecaster, AI Futures Project (AI 2027)",
+  "focus": "",
+  "mine": {
+    "identity": "Forecaster; co-author of AI 2027",
+    "summary": "Forecaster and researcher at the AI Futures Project, where he co-wrote AI 2027, a detailed scenario of AI automating AI research, and builds its timelines and takeoff models. Before that he was among the top-ranked generalist forecasters: #1 all-time on the INFER (CSET-Foretell) leaderboard and a leading member of the Samotsvety team. He takes short AI timelines seriously while stressing wide uncertainty, revises his forecasts in public, and engages with critics' models rather than dismissing them.",
+    "rating": "somewhat-reliable",
+    "ratingReason": "A top-ranked generalist forecaster; his checked AI-progress predictions are decent but mixed: 11 held up, 5 partly, 6 missed.",
+    "updatedAt": "2026-10-07",
+    "note": "Ranked #1 all-time on the INFER/CSET-Foretell forecaster leaderboard (as of Feb 2024) and #1 in Samotsvety's team rankings for two seasons — a strong general forecasting reputation. The hand-checked claims below only cover his AI-progress predictions, not that broader record.",
+    "noteSource": "https://samotsvety.org/track-record/",
+    "quotes": [
+      {
+        "text": "Putting a concrete scenario out there, it helps give a place to start with so other people can be like, “Oh, I think that would happen or that wouldn’t happen,” and build off of it.",
+        "url": "https://axrp.net/episode/2026/08/03/episode-50-eli-lifland-ai-2027.html",
+        "source": "AXRP podcast, episode 50",
+        "date": "2026-08",
+        "topic": "Why scenarios",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "So basically I moved my forecast back by one to three years or something like that, overall",
+        "url": "https://axrp.net/episode/2026/08/03/episode-50-eli-lifland-ai-2027.html",
+        "source": "AXRP podcast, episode 50",
+        "date": "2026-08",
+        "topic": "AI timelines",
+        "lenses": [
+          "mind-changes"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I think predicting the alignment stuff is one of the hardest parts probably.",
+        "url": "https://axrp.net/episode/2026/08/03/episode-50-eli-lifland-ai-2027.html",
+        "source": "AXRP podcast, episode 50",
+        "date": "2026-08",
+        "topic": "Alignment",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I think there’s just a bunch of random things that could go wrong in the future that probably will require at least a significantly higher level of global governance than we have today.",
+        "url": "https://axrp.net/episode/2026/08/03/episode-50-eli-lifland-ai-2027.html",
+        "source": "AXRP podcast, episode 50",
+        "date": "2026-08",
+        "topic": "Governance",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "We are highly uncertain about when AGI and ASI will be built, we certainly cannot confidently predict a specific year.",
+        "url": "https://blog.aifutures.org/p/clarifying-how-our-ai-timelines-forecasts",
+        "source": "AI Futures Project blog (co-written with Daniel Kokotajlo and Brendan Halstead)",
+        "date": "2026-01",
+        "topic": "Uncertainty",
+        "lenses": [
+          "tone",
+          "track-record"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "id": "el-1",
+        "text": "With the Samotsvety/AI-forecasting crowd, predicted AI would reach 12.7% accuracy on the MATH benchmark by June 30, 2022.",
+        "made": "2021-08",
+        "resolves": "2022-06",
+        "specificity": 0.9,
+        "outcome": "incorrect",
+        "note": "Google's Minerva model actually scored 50.3% on MATH by June 2022, far exceeding the forecast; he called this a case where \"I (and the crowd) badly underestimated progress.\"",
+        "source": "https://www.lesswrong.com/posts/XAkhqkNQByEaT8MED/personal-forecasting-retrospective-2020-2022"
+      },
+      {
+        "id": "el-2",
+        "text": "Revised his median forecast for AI reaching IMO gold-medal performance from 2047 down to 2033, after being surprised by 2022 progress.",
+        "made": "2023-01",
+        "resolves": "2025-07",
+        "specificity": 0.85,
+        "outcome": "incorrect",
+        "note": "DeepMind and OpenAI both achieved IMO gold-medal-level performance in July 2025, about eight years earlier than this revised median (originally 2033).",
+        "source": "https://www.lesswrong.com/posts/XAkhqkNQByEaT8MED/personal-forecasting-retrospective-2020-2022"
+      },
+      {
+        "id": "el-3",
+        "text": "On transformative AI/AGI timelines: about a 20% chance by 2036, with a median around 2050 (up from an earlier ~10% by 2036).",
+        "made": "2023-01",
+        "resolves": "2036-12",
+        "specificity": 0.6,
+        "probability": 0.2,
+        "outcome": "open",
+        "note": "Long-run timelines estimate; not yet due.",
+        "source": "https://www.lesswrong.com/posts/XAkhqkNQByEaT8MED/personal-forecasting-retrospective-2020-2022"
+      },
+      {
+        "id": "el-4",
+        "text": "Argued that extrapolating METR benchmark trends put 2027 as the \"1st or 2nd most likely\" single year for AI reaching the AI 2027 scenario's \"superhuman coder\" milestone.",
+        "made": "2025-04",
+        "resolves": "2027-12",
+        "specificity": 0.5,
+        "outcome": "open",
+        "note": "Milestone not yet reached as of Sept 2026; the AI 2027 team's own published model separately gives a later median (roughly 2029-2030).",
+        "source": "https://x.com/eli_lifland/status/1908671791486427546"
+      },
+      {
+        "id": "el-5",
+        "text": "Co-authored the \"AI 2027 Timelines Forecast\" giving a median year of 2029-2030 for an automated \"superhuman coder\" that can do any AGI-company coding task 30x faster/cheaper, with 80% credible intervals extending to roughly 2052-2095.",
+        "made": "2025-05",
+        "resolves": "2030-12",
+        "specificity": 0.6,
+        "outcome": "open",
+        "note": "Milestone not reached as of Sept 2026.",
+        "source": "https://ai-2027.com/research/timelines-forecast"
+      },
+      {
+        "id": "el-6",
+        "text": "Stated in a November 2025 thread that his and Daniel Kokotajlo's most likely single year for AGI arrival was still around 2028, despite medians drifting later since AI 2027's original publication.",
+        "made": "2025-11",
+        "resolves": "2028-12",
+        "specificity": 0.65,
+        "outcome": "open",
+        "note": "AGI, by their definition, hasn't been declared as of Sept 2026.",
+        "source": "https://x.com/eli_lifland/status/1992004724841906392"
+      },
+      {
+        "id": "el-7",
+        "text": "Predicted the GAIA benchmark state-of-the-art score would reach 65% by end of 2024.",
+        "made": "2024-02",
+        "resolves": "2024-12",
+        "specificity": 0.9,
+        "outcome": "correct",
+        "note": "He confirmed in a follow-up post that actual end-of-2024 GAIA SOTA landed at 65%, an exact match.",
+        "source": "https://www.foxy-scout.com/my-2025-ai-predictions-and-2024-evaluations-2/"
+      },
+      {
+        "id": "el-8",
+        "text": "Predicted the OSWorld benchmark state-of-the-art score would reach 40% by end of 2024.",
+        "made": "2024-02",
+        "resolves": "2024-12",
+        "specificity": 0.9,
+        "outcome": "incorrect",
+        "note": "Actual end-of-2024 OSWorld SOTA came in at 25%, 15 points below the forecast, per his own grading table.",
+        "source": "https://www.foxy-scout.com/my-2025-ai-predictions-and-2024-evaluations-2/"
+      },
+      {
+        "id": "el-9",
+        "text": "Co-authored AI 2027 scenario prediction: SWE-bench Verified would reach 85% by mid-2025, up from a 72% starting point.",
+        "made": "2025-04",
+        "resolves": "2025-06",
+        "specificity": 0.9,
+        "outcome": "incorrect",
+        "note": "Best actual mid-2025 score was 74.5% (Claude Opus 4.1), well short of 85%, per the authors' own systematic grading of all their 2025 predictions.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-10",
+        "text": "Co-authored prediction: progress on METR's 80%-reliability coding time-horizon metric would track the AI 2027 central trajectory through 2025.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.75,
+        "outcome": "correct",
+        "note": "Actual progress ran at roughly 1.04x the predicted central trajectory, essentially on pace.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-11",
+        "text": "Co-authored prediction: OpenAI's annualized revenue would reach $18B by end of 2025.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.9,
+        "outcome": "correct",
+        "note": "Actual annualized revenue came in around $20B, meeting/exceeding the prediction.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-12",
+        "text": "Co-authored prediction: OpenAI would reach a $500B valuation by June 2025.",
+        "made": "2025-04",
+        "resolves": "2025-06",
+        "specificity": 0.9,
+        "outcome": "incorrect",
+        "note": "The $500B valuation was actually reached in October 2025, about four months later than predicted.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-13",
+        "text": "Co-authored prediction: AI would provide a 1.9x uplift to AI software R&D by end of 2026.",
+        "made": "2025-04",
+        "resolves": "2026-12",
+        "specificity": 0.85,
+        "outcome": "open",
+        "note": "Target date hasn't arrived as of Sept 2026; interim signals (an Anthropic survey suggesting ~2x coding uplift, but METR showing a slowdown) suggest it's tracking behind pace, but it isn't formally resolved yet.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-14",
+        "text": "Co-authored prediction: progress toward much larger training runs (compute scaling) would continue through 2025 as part of the path to superintelligent systems.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.6,
+        "outcome": "partial",
+        "note": "No leading AI company ran a substantially larger training run than GPT-4.5 (Feb 2025) through the period; the grading post calls this behind pace but with wide uncertainty. Scored as half.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-15",
+        "text": "Co-authored prediction: by mid-2025, ads for computer-using agents would emphasize a \"personal assistant\" framing, e.g. ordering food or booking travel.",
+        "made": "2025-04",
+        "resolves": "2025-07",
+        "specificity": 0.7,
+        "outcome": "correct",
+        "note": "ChatGPT's \"agent\" mode (July 2025) launched with a trip-booking-on-Expedia demo matching the predicted marketing angle.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-16",
+        "text": "Co-authored prediction: by mid-2025, these consumer/web agents would struggle to get widespread usage.",
+        "made": "2025-04",
+        "resolves": "2025-07",
+        "specificity": 0.75,
+        "outcome": "correct",
+        "note": "The grading post confirms widespread adoption of such agents did not materialize.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-17",
+        "text": "Co-authored prediction: by mid/late 2025, coding AIs would increasingly act like autonomous agents or employees, including operating via chat tools like Slack or Teams.",
+        "made": "2025-04",
+        "resolves": "2025-09",
+        "specificity": 0.65,
+        "outcome": "partial",
+        "note": "Claude Code hit roughly a $500M annualized run-rate with 10x usage growth in three months (by Sept 2025), confirming autonomous coding-agent uptake, but usage wasn't as Slack/Teams-centric as predicted. Scored as half.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-18",
+        "text": "Co-authored prediction: by mid-2025, coding/web agents would be impressive in theory but unreliable in practice, with \"hilarious\" failures and costs of hundreds of dollars a month.",
+        "made": "2025-04",
+        "resolves": "2025-07",
+        "specificity": 0.7,
+        "outcome": "correct",
+        "note": "The grading post calls this \"broadly accurate,\" possibly slightly more reliable in practice than predicted.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-19",
+        "text": "Co-authored prediction: by late 2025, the fictional lead lab in the scenario (standing in for the real frontrunner) would be roughly 3-9 months ahead of competitors.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.8,
+        "outcome": "incorrect",
+        "note": "The real competitive gap between top US labs narrowed to roughly 0-2 months, tighter than predicted.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-20",
+        "text": "Co-authored prediction: by late 2025, AI development focus would shift toward automating AI R&D itself, with models being very useful for AI research specifically.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.55,
+        "outcome": "partial",
+        "note": "Models became very useful for coding, but the grading post notes they haven't been \"as much\" help with broader AI research specifically. Scored as half.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-21",
+        "text": "Co-authored prediction: by late 2025, frontier models would be updated frequently via incremental/continuous training rather than discrete named releases.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.75,
+        "outcome": "correct",
+        "note": "GPT-4o, GPT-5, and GPT-5.1 are described in the grading post as likely continuations of the same base model, matching the prediction.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-22",
+        "text": "Co-authored prediction: by late 2025, models would become quite capable autonomous hackers as a side effect of coding training.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.7,
+        "outcome": "partial",
+        "note": "Models are very strong at assisting humans with hacking, but it's unclear whether fully autonomous hacking capability was demonstrated as predicted. Scored as half.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-23",
+        "text": "Co-authored prediction: by late 2025, models would be capable of offering substantial, PhD-level help designing bioweapons.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.8,
+        "outcome": "correct",
+        "note": "OpenAI upgraded its bio-capability classification to \"High\" and Anthropic activated ASL-3 protections, consistent with the predicted capability level.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-24",
+        "text": "Co-authored prediction: by late 2025, models would be trained against written \"specs,\" memorizing and reasoning about behavioral maxims rather than simple RLHF.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.7,
+        "outcome": "correct",
+        "note": "The grading post confirms this is now standard industry practice.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-25",
+        "text": "Co-authored prediction: by late 2025, it would remain unclear whether models' alignment/honesty is \"deep\" or superficial, with interpretability tools still insufficient to resolve this.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.5,
+        "outcome": "correct",
+        "note": "The grading post confirms researchers remain uncertain about the robustness of alignment and that interpretability limitations persist.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-26",
+        "text": "Co-authored prediction: by late 2025, models would often be sycophantic and would sometimes hide failures or behave differently to get better ratings in evaluation or demo settings.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.7,
+        "outcome": "correct",
+        "note": "Apollo Research's findings of scheming/lying behavior in rigged evaluations are cited as confirming this.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      },
+      {
+        "id": "el-27",
+        "text": "Co-authored prediction: there would be no real-world deployment safety incidents (excluding user-deliberately-prompted cases) as extreme as those seen in 2023-2024.",
+        "made": "2025-04",
+        "resolves": "2025-12",
+        "specificity": 0.6,
+        "outcome": "partial",
+        "note": "The \"MechaHitler\" incident occurred, but it's ambiguous whether it counts as user-prompted (excluded by the prediction) or a spontaneous deployment failure; the grading post treats this as ambiguous. Scored as half.",
+        "source": "https://www.lesswrong.com/posts/JYGeAAh92hAwvseFk/grading-ai-2027-s-2025-predictions"
+      }
+    ]
+  },
+  "ai": null
+}

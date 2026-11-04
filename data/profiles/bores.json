@@ -1,0 +1,96 @@
+{
+  "id": "bores",
+  "name": "Alex Bores",
+  "aliases": [
+    "Alex Bores",
+    "Bores"
+  ],
+  "hint": "New York State Assemblymember, sponsor of the RAISE Act on frontier AI safety",
+  "focus": "",
+  "mine": {
+    "identity": "New York State Assemblymember; author of the RAISE Act",
+    "summary": "Democratic Assemblymember for Manhattan's Upper East Side since 2023 and a former Palantir data scientist, who says he left in 2019 over its ICE contract (Bloomberg later reported conflicting accounts, which he disputes). He's best known as co-author of New York's RAISE Act on frontier-AI safety, signed in December 2025 on condition of amendments bringing it closer to California's law. In 2026 he ran for Congress in NY-12 on AI accountability and affordability, became the main target of the AI-industry super PAC Leading the Future, and lost the June primary to Micah Lasher. He frames politics as standing up to tech and billionaire money, and is unusually fluent on the technical side of AI.",
+    "rating": "uncertain",
+    "ratingReason": "Too short a checkable record to judge; his two checked claims were each partly right.",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [
+      {
+        "text": "Cool, are you going to pause AI training while we do this?",
+        "url": "https://nysfocus.com/2026/09/14/alex-bores-new-york-ai-regulation",
+        "source": "New York Focus interview",
+        "date": "2026-09",
+        "topic": "AI industry",
+        "lenses": [
+          "tone"
+        ],
+        "note": "His reply when tech lobbyists asked him to pause his AI safety bill."
+      },
+      {
+        "text": "It is the time to go bold right now.",
+        "url": "https://nysfocus.com/2026/09/14/alex-bores-new-york-ai-regulation",
+        "source": "New York Focus interview",
+        "date": "2026-09",
+        "topic": "AI regulation",
+        "lenses": [
+          "policy",
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Today, my high school friends with the same jobs my parents had to move away because they couldn’t afford the rent.",
+        "url": "https://politicsny.com/2026/05/11/campaign-insiders-a-qa-with-ny-12-candidate-alex-bores/",
+        "source": "PoliticsNY candidate Q&A",
+        "date": "2026-05",
+        "topic": "Affordability",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "On issue after issue, the powerful are trying to stop me because they know I’m a threat.",
+        "url": "https://politicsny.com/2026/05/11/campaign-insiders-a-qa-with-ny-12-candidate-alex-bores/",
+        "source": "PoliticsNY candidate Q&A",
+        "date": "2026-05",
+        "topic": "Campaign",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "We don’t have the science yet; I’m not asserting that definitely we could get there. But I don’t see any reason why physics would ban it.",
+        "url": "https://nysfocus.com/2026/09/14/alex-bores-new-york-ai-regulation",
+        "source": "New York Focus interview",
+        "date": "2026-09",
+        "topic": "Superintelligence",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "text": "The RAISE Act would make frontier AI developers adopt safety plans reviewed by a third party and disclose major security incidents.",
+        "made": "2025-06",
+        "outcome": "partial",
+        "note": "Signed in December 2025, but on condition of amendments bringing it closer to California's law: developers publish safety frameworks and report incidents.",
+        "source": "https://nyassembly.gov/Press/?sec=story&story=114369",
+        "checkSource": "https://en.wikipedia.org/wiki/Responsible_AI_Safety_and_Education_Act"
+      },
+      {
+        "text": "A super PAC created by three of Trump's largest donors was spending $10 million against him.",
+        "made": "2026-05",
+        "outcome": "partial",
+        "note": "Leading the Future, backed by Andreessen Horowitz, OpenAI's Greg Brockman and others, spent about $8 million against him.",
+        "source": "https://politicsny.com/2026/05/11/campaign-insiders-a-qa-with-ny-12-candidate-alex-bores/",
+        "checkSource": "https://gizmodo.com/ai-super-pacs-first-major-target-loses-new-york-congressional-primary-2000776808"
+      }
+    ]
+  },
+  "ai": null
+}

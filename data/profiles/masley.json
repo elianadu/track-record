@@ -1,0 +1,111 @@
+{
+  "id": "masley",
+  "name": "Andy Masley",
+  "aliases": [
+    "Andy Masley",
+    "Masley"
+  ],
+  "hint": "Substack writer known for posts on the energy and water use of AI",
+  "focus": "",
+  "mine": {
+    "identity": "Writer on AI, policy, and effective altruism; former physics teacher",
+    "summary": "Full-time writer, funded by a grant from Coefficient Giving (formerly Open Philanthropy), and one of TIME's 100 most influential people in AI. Before writing he ran Effective Altruism DC for four years and taught high school physics for seven. He's best known for numbers-heavy posts arguing that personal chatbot use has a negligible environmental footprint and that much of the backlash against data centers is a panic, but he also writes about effective altruism, animal welfare, whether AI can really think, and local DC policy like legalizing Waymo. His headlines are combative (\"…are fake\"), but he links a source for every factual claim and keeps a public log of his mistakes.",
+    "rating": "somewhat-reliable",
+    "ratingReason": "His key energy and water estimates held up against later company measurements, and he publicly logs his errors; his checkable record is still short.",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [
+      {
+        "text": "For any claim I make, I hyperlink or footnote it with a reliable source, or back it up with math you can check.",
+        "url": "https://andymasley.substack.com/about",
+        "source": "Andy Masley: About",
+        "date": "2026",
+        "topic": "How he works",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      },
+      {
+        "text": "it’s completely, conclusively ridiculous to worry about the environmental impacts of your personal chatbot prompts",
+        "url": "https://blog.andymasley.com/p/a-short-summary-of-my-argument-that",
+        "source": "A short summary of my argument that using ChatGPT isn't bad for the environment",
+        "date": "2025-11",
+        "topic": "AI and the environment",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Data center land use issues are fake",
+        "url": "https://blog.andymasley.com/p/data-center-land-use-issues-are-fake",
+        "source": "Blog post title",
+        "date": "2026-05",
+        "topic": "Data centers",
+        "lenses": [
+          "tone",
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I think that industrial animal agriculture is among the very worst things that human society has ever done.",
+        "url": "https://blog.andymasley.com/p/toward-environmental-liberalism",
+        "source": "Toward liberal environmentalism",
+        "date": "2026-07",
+        "topic": "Animal welfare",
+        "lenses": [],
+        "note": ""
+      },
+      {
+        "text": "Our thinking about ethics and about what we should do is often heavily structured around what will give us social status.",
+        "url": "https://blog.andymasley.com/p/what-i-get-out-of-effective-altruism",
+        "source": "What I get out of effective altruism",
+        "date": "2026-09",
+        "topic": "Effective altruism",
+        "lenses": [],
+        "note": ""
+      },
+      {
+        "text": "I think most people’s picture of how their own minds work is deeply mistaken.",
+        "url": "https://blog.andymasley.com/p/why-i-believe-current-ai-models-can",
+        "source": "Why I believe current AI models can really think and understand",
+        "date": "2026-09",
+        "topic": "AI minds",
+        "lenses": [
+          "expertise"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "text": "The average ChatGPT prompt uses about 0.3 Wh of energy, about as much as a Google search did in 2009.",
+        "made": "2025-04",
+        "outcome": "correct",
+        "note": "Google later measured its median Gemini text prompt at 0.24 Wh (Aug 2025), in line with his estimate and far below many popular figures.",
+        "source": "https://blog.andymasley.com/p/a-cheat-sheet-for-conversations-about",
+        "checkSource": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"
+      },
+      {
+        "text": "A widely cited estimate that a chatbot prompt uses a whole 500 mL bottle of water is likely wrong.",
+        "made": "2025-05",
+        "outcome": "correct",
+        "note": "Google's August 2025 measurement put a median Gemini prompt at 0.26 mL of water, about five drops.",
+        "source": "https://andymasley.substack.com/p/things-i-got-wrong-in-my-chatgptenvironment",
+        "checkSource": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"
+      },
+      {
+        "text": "GPT-4 had been used for roughly 200 billion prompts, making training a small share of per-prompt energy.",
+        "made": "2025",
+        "outcome": "incorrect",
+        "note": "He later revised it himself to about 50 billion, so amortized training adds about 33% to per-prompt energy rather than 10%; he said this didn't change his conclusion.",
+        "source": "https://andymasley.substack.com/p/things-i-got-wrong-in-my-chatgptenvironment",
+        "checkSource": "https://andymasley.substack.com/p/things-i-got-wrong-in-my-chatgptenvironment"
+      }
+    ]
+  },
+  "ai": null
+}

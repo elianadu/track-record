@@ -1,0 +1,113 @@
+{
+  "id": "sanders",
+  "name": "Bernie Sanders",
+  "aliases": [
+    "Bernie Sanders",
+    "Bernard Sanders",
+    "Sanders"
+  ],
+  "hint": "U.S. Senator from Vermont",
+  "focus": "",
+  "mine": {
+    "identity": "U.S. Senator from Vermont; democratic socialist",
+    "summary": "Senator from Vermont since 2007 after 16 years in the House, making him the longest-serving independent in congressional history, and before that mayor of Burlington. A self-described democratic socialist, he ran for the Democratic presidential nomination in 2016 and 2020. His message has stayed unusually consistent for decades: inequality, a \"billionaire class\" that dominates politics, Medicare for All, and power for workers. Lately he applies it to AI (proposing public ownership of half the big AI companies) and to ending US military aid to Netanyahu's government. He argues with sweeping statistics; fact-checkers usually find the direction right and the numbers sometimes stretched.",
+    "rating": "somewhat-reliable",
+    "ratingReason": "About three-quarters of his fact-checked statements are rated Half True or better and none Pants on Fire; his statistics usually point the right way but are sometimes stretched.",
+    "updatedAt": "2026-10-07",
+    "note": "PolitiFact has rated 181 of his statements: 21 True, 64 Mostly True, 49 Half True, 28 Mostly False, 19 False, 0 Pants on Fire. Fact-checkers choose which statements to check, so this isn't a random sample.",
+    "noteSource": "https://www.politifact.com/personalities/bernie-sanders/",
+    "quotes": [
+      {
+        "text": "never before in American history have so few had so much, while so many continue to struggle.",
+        "url": "https://www.sanders.senate.gov/op-eds/trade-unionism-vs-the-oligarchy-on-labor-day-and-every-day/",
+        "source": "Op-ed: Trade unionism vs. the oligarchy",
+        "date": "2024-09",
+        "topic": "Inequality",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Everyone in America, regardless of income, should have the right to see a doctor.",
+        "url": "https://www.sanders.senate.gov/op-eds/trade-unionism-vs-the-oligarchy-on-labor-day-and-every-day/",
+        "source": "Op-ed: Trade unionism vs. the oligarchy",
+        "date": "2024-09",
+        "topic": "Health care",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "We must end the disastrous Citizens United Supreme Court decision and the billionaire funding of campaigns through super-PACs.",
+        "url": "https://www.sanders.senate.gov/op-eds/trade-unionism-vs-the-oligarchy-on-labor-day-and-every-day/",
+        "source": "Op-ed: Trade unionism vs. the oligarchy",
+        "date": "2024-09",
+        "topic": "Money in politics",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Speaking out against the horrific and inhumane actions of Israel, and its extremist leader, Benjamin Netanyahu, is not antisemitic.",
+        "url": "https://www.sanders.senate.gov/op-eds/no-more-us-military-aid-to-israel/",
+        "source": "Op-ed (The Guardian): No more US military aid to Israel",
+        "date": "2026-04",
+        "topic": "Foreign policy",
+        "lenses": [
+          "policy",
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "Since A.I. is built on the collective knowledge of humanity, the wealth it generates must benefit humanity.",
+        "url": "https://www.sanders.senate.gov/op-eds/the-public-should-own-half-of-the-big-a-i-companies/",
+        "source": "Op-ed (New York Times): The public should own half of the big AI companies",
+        "date": "2026-06",
+        "topic": "AI",
+        "lenses": [
+          "policy"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "text": "“CEOs are now making 400 times more than their average worker.”",
+        "made": "2023-09",
+        "outcome": "correct",
+        "note": "PolitiFact: Mostly True. Matches one think tank's 2021 figure; another method gives 272-to-1, still far above past decades.",
+        "source": "https://politifact.com/factchecks/2023/sep/21/bernie-sanders/do-ceos-earn-400-times-more-than-their-typical-wor/",
+        "checkSource": "https://politifact.com/factchecks/2023/sep/21/bernie-sanders/do-ceos-earn-400-times-more-than-their-typical-wor/"
+      },
+      {
+        "text": "Inflation-adjusted weekly wages “are lower today than they were 50 years ago.”",
+        "made": "2024-11",
+        "outcome": "incorrect",
+        "note": "PolitiFact: False. The two most common measures show higher real wages; his comparison started from an unusual 1973 peak.",
+        "source": "https://politifact.com/factchecks/2024/nov/11/bernie-sanders/are-inflation-adjusted-wages-lower-now-than-50-yea/",
+        "checkSource": "https://politifact.com/factchecks/2024/nov/11/bernie-sanders/are-inflation-adjusted-wages-lower-now-than-50-yea/"
+      },
+      {
+        "text": "“Today, Elon Musk, a trillionaire, pays the same amount into Social Security as someone making $184,500.”",
+        "made": "2026-06",
+        "outcome": "correct",
+        "note": "PolitiFact: Mostly True. Social Security tax stops at the $184,500 wage cap; Musk could pay even less, since most of his gains aren't wages.",
+        "source": "https://politifact.com/factchecks/2026/jun/17/bernie-sanders/elon-musk-social-security-taxes-spacex/",
+        "checkSource": "https://politifact.com/factchecks/2026/jun/17/bernie-sanders/elon-musk-social-security-taxes-spacex/"
+      },
+      {
+        "text": "AI and automation could eliminate nearly 100 million US jobs within a decade.",
+        "made": "2025-10",
+        "outcome": "open",
+        "note": "Not due until about 2035. The estimate came from a model built on ChatGPT, which critics questioned.",
+        "source": "https://www.sanders.senate.gov/press-releases/news-sanders-releases-report-on-big-tech-oligarchs-war-against-workers-warns-ai-could-eliminate-nearly-100-million-u-s-jobs/",
+        "checkSource": "https://www.sanders.senate.gov/press-releases/news-sanders-releases-report-on-big-tech-oligarchs-war-against-workers-warns-ai-could-eliminate-nearly-100-million-u-s-jobs/"
+      }
+    ]
+  },
+  "ai": null
+}

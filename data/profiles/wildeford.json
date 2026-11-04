@@ -1,0 +1,150 @@
+{
+  "id": "wildeford",
+  "name": "Peter Wildeford",
+  "aliases": [
+    "Peter Wildeford",
+    "Wildeford"
+  ],
+  "hint": "Co-CEO, Rethink Priorities",
+  "focus": "",
+  "mine": {
+    "identity": "Top forecaster; writes The Power Law",
+    "summary": "Forecaster and AI-policy writer who co-founded and co-led Rethink Priorities, an effective-altruist research organization. He writes The Power Law on AI, national security, chip export controls, and US–China competition. He's among the most decorated forecasters on Metaculus and won the 2025 ACX–Metaculus tournament out of 2,975 entrants. He describes himself as a \"nothing ever happens\" forecaster who bets against dramatic headlines, while taking rapid AI progress and its risks seriously.",
+    "rating": "highly-reliable",
+    "ratingReason": "Won the 2025 ACX–Metaculus forecasting tournament out of 2,975 entrants after top-20 finishes in 2022–2024; his checked AI claims are few and mixed.",
+    "updatedAt": "2026-10-07",
+    "note": "",
+    "noteSource": "",
+    "quotes": [
+      {
+        "text": "I generally have a \"nothing ever happens\" approach to forecasting, which is right most of the time but painfully wrong when things actually do happen.",
+        "url": "https://blog.peterwildeford.com/p/3-top-forecaster-nothing-ever-happens",
+        "source": "The Power Law: #3 Top Forecaster: “Nothing Ever Happens”",
+        "date": "2025-09",
+        "topic": "Forecasting style",
+        "lenses": [
+          "expertise",
+          "track-record"
+        ],
+        "note": ""
+      },
+      {
+        "text": "The key lesson was humility: realizing there's a lot I don't know and learning when to bow out.",
+        "url": "https://blog.peterwildeford.com/p/3-top-forecaster-nothing-ever-happens",
+        "source": "The Power Law: #3 Top Forecaster: “Nothing Ever Happens”",
+        "date": "2025-09",
+        "topic": "Humility",
+        "lenses": [
+          "tone"
+        ],
+        "note": ""
+      },
+      {
+        "text": "I watch people's track records: when they say something, do they end up being right?",
+        "url": "https://blog.peterwildeford.com/p/3-top-forecaster-nothing-ever-happens",
+        "source": "The Power Law: #3 Top Forecaster: “Nothing Ever Happens”",
+        "date": "2025-09",
+        "topic": "Who to trust",
+        "lenses": [
+          "track-record"
+        ],
+        "note": ""
+      },
+      {
+        "text": "When America turns 260, we may share the country with minds that exceed our own more thoroughly than the federal government exceeds any single citizen.",
+        "url": "https://blog.peterwildeford.com/p/the-alignment-problem-of-1776",
+        "source": "The Power Law: The Alignment Problem of 1776",
+        "date": "2026-07",
+        "topic": "Superintelligence",
+        "lenses": [],
+        "note": ""
+      },
+      {
+        "text": "I'm honored of placing first in the Astral Codex Ten - Metaculus tournament for 2025, out of 2975 competitors (top 0.03%)!",
+        "url": "https://substack.com/@peterwildeford/note/c-209452960",
+        "source": "Substack note",
+        "date": "2026-02",
+        "topic": "Track record",
+        "lenses": [
+          "track-record"
+        ],
+        "note": ""
+      }
+    ],
+    "claims": [
+      {
+        "id": "pw-1",
+        "text": "Extrapolating METR's task-length trend, predicted AI models would complete tasks taking a human about 2 hours by end of September 2025.",
+        "made": "2025-04",
+        "resolves": "2025-09",
+        "specificity": 0.85,
+        "outcome": "correct",
+        "note": "METR's own eval put GPT-5 (released Aug 2025) at roughly a 2h15m time horizon, matching/slightly beating the trend.",
+        "source": "https://blog.peterwildeford.com/p/forecaster-reacts-metrs-bombshell"
+      },
+      {
+        "id": "pw-2",
+        "text": "Same METR-trend model projected AI reaching \"day-long\" (about 8-hour) task horizons around November 2026.",
+        "made": "2025-04",
+        "resolves": "2026-11",
+        "specificity": 0.85,
+        "outcome": "open",
+        "note": "Not yet due; frontier models were already ahead of pace on earlier milestones by mid-2026.",
+        "source": "https://blog.peterwildeford.com/p/forecaster-reacts-metrs-bombshell"
+      },
+      {
+        "id": "pw-3",
+        "text": "Forecast combined annualized revenue of OpenAI, Anthropic, and xAI reaching $32B by end of 2025 following GPT-5's release.",
+        "made": "2025-08",
+        "resolves": "2025-12",
+        "specificity": 0.9,
+        "outcome": "partial",
+        "note": "Actual combined run-rate landed close but a bit under target, roughly $28-30B (OpenAI ~$20B, Anthropic ~$7-9B, xAI ~$0.5-1B).",
+        "source": "https://blog.peterwildeford.com/p/gpt-5-a-small-step-for-intelligence"
+      },
+      {
+        "id": "pw-4",
+        "text": "Estimated roughly a 30% chance of a significant AI-driven market correction (a drawdown of more than 20% in AI-heavy stocks) within three years.",
+        "made": "2025-10",
+        "resolves": "2028-10",
+        "specificity": 0.75,
+        "probability": 0.3,
+        "outcome": "open",
+        "note": "Window runs to late 2028; no such drawdown confirmed as of Sept 2026.",
+        "source": "https://blog.peterwildeford.com/p/ai-is-probably-not-a-bubble"
+      },
+      {
+        "id": "pw-5",
+        "text": "Put AGI arriving by end of 2027 at about 8%, alongside a broader cascade: AI replacing nearly all AI researchers ~2026-2030, white-collar work ~2027-2033, and human industry generally ~2032-2040.",
+        "made": "2026-03",
+        "resolves": "2027-12",
+        "specificity": 0.6,
+        "probability": 0.08,
+        "outcome": "open",
+        "note": "Neither AGI nor the near-term leg of the cascade has resolved as of Sept 2026.",
+        "source": "https://x.com/peterwildeford/status/2029636662322446613"
+      },
+      {
+        "id": "pw-6",
+        "text": "Pushed back on a Polymarket question pricing high odds that a new sovereign nation would buy Bitcoin in 2025, saying he was confident no new country would do so that year.",
+        "made": "2025-09",
+        "resolves": "2025-12",
+        "specificity": 0.95,
+        "outcome": "incorrect",
+        "note": "The Czech National Bank announced in November 2025 that it had bought Bitcoin for a test digital-asset portfolio, resolving the market YES before the Dec 31 deadline.",
+        "source": "https://blog.peterwildeford.com/p/3-top-forecaster-nothing-ever-happens"
+      },
+      {
+        "id": "pw-7",
+        "text": "On the Polymarket question of whether \"Artificial Intelligence\" would be named TIME's Person of the Year for 2025, argued the market's 31% price was overconfident.",
+        "made": "2025-09",
+        "resolves": "2025-12",
+        "specificity": 0.85,
+        "outcome": "correct",
+        "note": "TIME's actual 2025 pick was \"Architects of AI\"; Polymarket and Kalshi both ruled this didn't satisfy the literal \"Artificial Intelligence\" market question and resolved it NO, validating his skepticism.",
+        "source": "https://blog.peterwildeford.com/p/3-top-forecaster-nothing-ever-happens"
+      }
+    ]
+  },
+  "ai": null
+}
