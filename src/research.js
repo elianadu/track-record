@@ -2,6 +2,8 @@
 // collection script (scripts/collect.mjs), so a profile is researched and its
 // quotes are checked the same way no matter who generates it.
 
+// If this changes, update MODEL_INFO in content.js and the model links in
+// methodology.html, people.html and options.html.
 export const MODEL = "claude-sonnet-5";
 
 // What a reader can ask the research (and the card) to focus on. Every quote

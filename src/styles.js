@@ -286,6 +286,18 @@ const RT_STYLES = {
       color: var(--muted); font-size: 12px;
     }
     .origin { margin: 0 0 6px; }
+    .ai-banner {
+      margin: 0; padding: 9px 18px;
+      background: var(--wash); border-bottom: 1px solid var(--rule); border-top: 3px solid var(--caution);
+      color: var(--ink); font-size: 12.5px; line-height: 1.4;
+    }
+    .ai-banner strong { color: var(--caution); font-weight: 650; }
+    .ai-banner a { color: var(--focus); text-underline-offset: 2px; }
+    .ai-banner a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+    .ai-note { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+    .chat-body .ai-note { margin: 8px 0 0; }
+    .ai-note a { color: var(--focus); text-underline-offset: 2px; }
+    .ai-note a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
     .factions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
     .regen .link { margin-left: 6px; }
     .regen .dim { display: none; }

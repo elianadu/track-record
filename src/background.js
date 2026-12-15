@@ -9,6 +9,7 @@ import {
   chatReply,
   chatSystemPrompt,
   DEFAULT_LENSES,
+  MODEL,
   normalizeName,
   readMessageStream,
   research,
@@ -124,9 +125,9 @@ async function lookup(name) {
   const hasKey = !!rtApiKey;
   const mine = person?.mine || null;
   const chatLog = (await getChat(canonical)).messages;
-  if (generated) return { name: canonical, ai: generated, mine, source: "generated", hasKey, chat: chatLog };
-  if (person) return { name: canonical, ai: person.ai, mine, source: "collection", hasKey, chat: chatLog };
-  return { name, ai: null, mine: null, source: "none", hasKey, chat: chatLog };
+  if (generated) return { name: canonical, ai: generated, mine, source: "generated", hasKey, chat: chatLog, chatModel: MODEL };
+  if (person) return { name: canonical, ai: person.ai, mine, source: "collection", hasKey, chat: chatLog, chatModel: MODEL };
+  return { name, ai: null, mine: null, source: "none", hasKey, chat: chatLog, chatModel: MODEL };
 }
 
 // ---------- chat ----------
